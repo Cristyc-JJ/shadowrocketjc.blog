@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const tutorials = await getCollection('tutorials');
+
+const itemListLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Shadowrocket 小火箭教程中心',
+  numberOfItems: tutorials.length,
+  itemListElement: tutorials.map((t, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: t.data.title,
+    url: `${SITE.domain}/tutorials/${t.id}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="Shadowrocket 教程中心：小火箭订阅导入、节点选择与排障"
+  description="面向 iPhone 与 iPad 用户的 Shadowrocket（小火箭）专属教程中心：包含零基础使用教程、订阅导入、节点测速与超时断网排查。"
+  canonicalPath="/tutorials/"
+  jsonLd={itemListLd}
+>
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Shadowrocket Tutorials</span>
+          <h1 class="section-title">Shadowrocket 小火箭教程中心</h1>
+          <p class="section-desc">
+            专为 iPhone / iOS 用户打造的小火箭实操手册，从第一次安装订阅到复杂网络异常排障一站解决。
+          </p>
+        </div>
+        <a href="/tools/" class="btn btn-primary btn-sm">打开小火箭实用工具 →</a>
+      </div>
+
+      <div class="grid-2">
+        {tutorials.map((tut) => (
+          <a href={`/tutorials/${tut.id}/`} class="glass-3d tut-box">
+            <div class="tut-head">
+              <span class="pill pill-blue">{tut.data.difficulty}</span>
+              <span class="pill pill-neutral">{tut.data.primaryKeyword}</span>
+            </div>
+            <h2>{tut.data.title}</h2>
+            <p>{tut.data.description}</p>
+            <div class="tut-foot">
+              <span>更新：{tut.data.updatedAt}</span>
+              <span>阅读约 {tut.data.readingTime} →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tut-box {
+    padding: 1.55rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: inherit;
+  }
+
+  .tut-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .tut-box h2 {
+    font-size: 1.2rem;
+  }
+
+  .tut-box p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  .tut-foot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--accent-blue);
+    font-weight: 600;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+</style>

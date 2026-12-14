@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgSky" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fcfdff"/>
+      <stop offset="45%" stop-color="#f3f7ff"/>
+      <stop offset="100%" stop-color="#e5eeff"/>
+    </linearGradient>
+    <radialGradient id="haloBlue" cx="0.74" cy="0.44" r="0.46">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#c4b5fd" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#f3f7ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haloCoral" cx="0.64" cy="0.68" r="0.32">
+      <stop offset="0%" stop-color="#ff8a65" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#f3f7ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orbitStroke" x1="880" y1="120" x2="1480" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="sphere3D" x1="0.2" y1="0.15" x2="0.85" y2="0.85">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+    <linearGradient id="sphereViolet" x1="0.2" y1="0.15" x2="0.85" y2="0.85">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#ede9fe"/>
+      <stop offset="100%" stop-color="#c4b5fd"/>
+    </linearGradient>
+    <linearGradient id="rocketHull" x1="1120" y1="170" x2="1280" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#bfdbfe"/>
+    </linearGradient>
+    <linearGradient id="rocketNose" x1="1160" y1="150" x2="1240" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="thrusterPlume" x1="1170" y1="500" x2="1070" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff6b4a" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#fb923c" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base Sky -->
+  <rect width="1600" height="900" fill="url(#bgSky)"/>
+  <rect width="1600" height="900" fill="url(#haloBlue)"/>
+  <rect width="1600" height="900" fill="url(#haloCoral)"/>
+
+  <!-- Subtle futuristic perspective grid on right -->
+  <g opacity="0.22" stroke="#93c5fd" stroke-width="1">
+    <path d="M720 820 L1600 620"/>
+    <path d="M840 900 L1600 710"/>
+    <path d="M620 740 L1600 530"/>
+    <path d="M1080 560 L960 900"/>
+    <path d="M1260 520 L1180 900"/>
+    <path d="M1440 480 L1410 900"/>
+  </g>
+
+  <!-- Orbital Trajectory Rings -->
+  <g transform="rotate(-18 1190 420)">
+    <ellipse cx="1190" cy="420" rx="370" ry="125" stroke="url(#orbitStroke)" stroke-width="2.5" stroke-dasharray="10 8"/>
+    <ellipse cx="1190" cy="420" rx="285" ry="92" stroke="#60a5fa" stroke-width="1.5" opacity="0.45"/>
+  </g>
+  <g transform="rotate(24 1210 430)">
+    <ellipse cx="1210" cy="430" rx="330" ry="110" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="6 10" opacity="0.5"/>
+  </g>
+
+  <!-- Soft Light Cloud Layers -->
+  <path d="M680 790 Q780 710 910 745 Q1020 660 1160 720 Q1290 675 1420 735 Q1520 700 1600 760 L1600 900 L640 900 Z" fill="url(#cloudGrad)"/>
+  <path d="M840 835 Q940 770 1070 805 Q1200 745 1350 800 Q1480 765 1600 815 L1600 900 L800 900 Z" fill="#ffffff" opacity="0.72"/>
+
+  <!-- 3D Floating Spheres / Network Nodes -->
+  <circle cx="930" cy="245" r="24" fill="url(#sphere3D)"/>
+  <circle cx="1465" cy="275" r="32" fill="url(#sphereViolet)"/>
+  <circle cx="1430" cy="595" r="18" fill="url(#sphere3D)"/>
+  <circle cx="965" cy="575" r="14" fill="#10b981" opacity="0.55"/>
+
+  <!-- Connection Arcs -->
+  <path d="M930 245 Q1070 170 1200 260" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.6"/>
+  <path d="M1260 360 Q1380 310 1465 275" stroke="#8b5cf6" stroke-width="1.8" stroke-dasharray="5 5" opacity="0.55"/>
+  <path d="M965 575 Q1150 560 1430 595" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.5"/>
+
+  <!-- Rocket Exhaust Plume -->
+  <path d="M1125 465 L1010 735 L1175 510 Z" fill="url(#thrusterPlume)"/>
+  <path d="M1132 472 L1065 655 L1162 496 Z" fill="#ff6b4a" opacity="0.45"/>
+
+  <!-- 3D Stylized Futuristic Rocket (Tilted 28deg) -->
+  <g transform="translate(1195, 360) rotate(28)">
+    <!-- Left & Right 3D Fins -->
+    <path d="M-46 58 L-84 115 L-38 102 Z" fill="#2563eb"/>
+    <path d="M46 58 L84 115 L38 102 Z" fill="#1d4ed8"/>
+    <!-- Thruster Nozzle -->
+    <path d="M-24 102 L24 102 L18 124 L-18 124 Z" fill="#334155"/>
+    <!-- Main Ceramic White Body -->
+    <path d="M0 -175 C42 -115 56 -30 48 102 L-48 102 C-56 -30 -42 -115 0 -175 Z" fill="url(#rocketHull)" stroke="#93c5fd" stroke-width="2"/>
+    <!-- Nose Cone -->
+    <path d="M0 -175 C26 -138 40 -95 45 -58 L-45 -58 C-40 -95 -26 -138 0 -175 Z" fill="url(#rocketNose)"/>
+    <!-- Specular Highlight -->
+    <path d="M-18 -45 C-24 10 -22 55 -16 92" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+    <!-- Viewport Window -->
+    <circle cx="0" cy="-2" r="24" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+    <circle cx="0" cy="-2" r="14" fill="#0f172a"/>
+    <circle cx="-4" cy="-6" r="4" fill="#60a5fa" opacity="0.9"/>
+    <!-- Center Stabilizer Fin -->
+    <path d="M0 44 L8 118 L-8 118 Z" fill="#ff6b4a"/>
+  </g>
+
+  <!-- Floating Particle Stars -->
+  <circle cx="870" cy="155" r="3" fill="#3b82f6" opacity="0.65"/>
+  <circle cx="1370" cy="140" r="4" fill="#ff6b4a" opacity="0.65"/>
+  <circle cx="1510" cy="435" r="3.5" fill="#7c3aed" opacity="0.6"/>
+  <circle cx="1050" cy="420" r="2.5" fill="#10b981" opacity="0.7"/>
+  <circle cx="1290" cy="645" r="3" fill="#3b82f6" opacity="0.5"/>
+</svg>

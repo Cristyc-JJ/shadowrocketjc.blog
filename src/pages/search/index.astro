@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="全站搜索：机场品牌、Shadowrocket 教程与排障文章"
+  description="使用 Pagefind 静态全文检索快速查找 12 家机场品牌档案、Shadowrocket 教程与网络排障指南。"
+  canonicalPath="/search/"
+>
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Pagefind Search</span>
+          <h1 class="section-title">全站内容搜索</h1>
+          <p class="section-desc">
+            支持检索 12 家机场品牌（如“边缘节点”）、Shadowrocket 教程（如“导入订阅”“超时”）及各类选购指南。
+          </p>
+        </div>
+      </div>
+
+      <div class="glass-3d search-box-wrap">
+        <div id="search"></div>
+      </div>
+    </div>
+  </section>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof PagefindUI === 'undefined') {
+        const el = document.getElementById('search');
+        if (el) el.innerHTML = '<p>搜索索引将在构建后（npm run build）自动生成。</p>';
+        return;
+      }
+      const ui = new PagefindUI({
+        element: '#search',
+        showSubResults: true,
+        translations: {
+          placeholder: '输入关键词，例如：边缘节点、小火箭订阅、节点超时...',
+          zero_results: '未找到与“[SEARCH_TERM]”相关的页面，请尝试更简短的关键词。',
+        },
+      });
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('q');
+      if (q) {
+        ui.triggerSearch(q);
+      }
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .search-box-wrap {
+    padding: 1.75rem;
+    min-height: 260px;
+  }
+
+  :global(.pagefind-ui__search-input) {
+    border-radius: 14px !important;
+    border: 1px solid var(--border-blue) !important;
+  }
+</style>

@@ -1,0 +1,29 @@
+keyword,intent,priority,competitor_coverage,target_site_focus,planned_url
+2026-2027机场推荐,商业调研/综合选购,P0-核心,fanqiangjichang.cc & jichangssr.vip 均主推2026,全年跨度核心主词，结合小火箭场景,/articles/2026-2027-airport-guide/
+小火箭机场推荐,iOS垂直选购,P0-核心,仅作为子栏目或文章提及,全站核心定位与首页核心专题,/articles/shadowrocket-airport-recommend/
+Shadowrocket机场推荐,iOS垂直选购,P0-核心,覆盖较弱，多与Clash混排,独立深度支柱文章与专题页,/articles/shadowrocket-guide-2026-2027/
+iPhone机场推荐,移动端选购,P1-一级,偶见于知识库文章,面向iPhone用户的套餐与稳定性指南,/articles/iphone-ios-airport-guide/
+iOS机场推荐,移动端选购,P1-一级,偶见于客户端分类,聚焦App Store外区ID与小火箭订阅导入,/topics/ios-airport/
+小火箭机场怎么选,选购决策,P1-一级,泛机场怎么选为主,结合iOS分流/倍率/月付的选购方法论,/articles/how-to-choose-shadowrocket-airport/
+机场和VPN的区别,认知科普,P1-一级,FAQ或科普文章有提及,独立对比长文，解释协议与规则分流差异,/articles/airport-vs-vpn/
+边缘节点评测,品牌词/主推,P0-核心,两站均作为#01主推品牌,全站唯一重点主推品牌完整档案,/brands/bianyuanjiedian/
+Shadowrocket使用教程,教程实操,P1-教程,仅单篇知识库教程,独立教程中心核心入口,/tutorials/shadowrocket-tutorial/
+Shadowrocket导入订阅,教程实操,P1-教程,合并在通用订阅教程中,图解二维码/剪贴板/一键导入全流程,/tutorials/shadowrocket-import-subscription/
+Shadowrocket节点选择指南,教程实操,P2-教程,较少单独展开,针对延迟测试、倍率与地区节点选择,/tutorials/shadowrocket-node-selection/
+Shadowrocket常见问题,排障/FAQ,P2-教程,混在通用FAQ中,专项解答小火箭闪退/断流/证书问题,/tutorials/shadowrocket-faq/
+小火箭节点超时怎么办,故障排查,P2-排障,合并在客户端排障中,独立排查Timeout/握手超时教程,/tutorials/shadowrocket-timeout-fix/
+小火箭连接成功却无法上网,故障排查,P2-排障,合并在客户端排障中,独立排查DNS/TUN/系统代理异常,/tutorials/shadowrocket-connected-no-internet/
+iPhone上如何使用机场,新手入门,P1-教程,较少独立成篇,从外区ID到订阅更新的完整入门路径,/tutorials/iphone-airport-setup/
+iOS机场订阅导入指南,新手入门,P2-教程,与通用订阅混合,专注iOS剪贴板权限与Safari唤醒导入,/tutorials/ios-subscription-import/
+便宜机场推荐,价格导向选购,P2-二级,两站均有榜单页,筛选低门槛月付且适配小火箭的方案,/articles/cheap-airport-recommend/
+稳定机场推荐,稳定性导向选购,P2-二级,两站均有榜单页,强调晚高峰可用性与线路冗余,/articles/stable-airport-recommend/
+专线机场推荐,高端线路选购,P2-二级,两站均有专线榜,聚焦IEPL/IPLC低延迟专线,/articles/dedicated-line-airport-recommend/
+月付机场推荐,低风险试错,P2-二级,fanqiangjichang有月付榜,倡导新手先月付试错,/articles/monthly-airport-recommend/
+年付机场推荐,长期成本优化,P2-二级,套餐对比页提及,客观分析年付折扣与跑路风险,/articles/annual-airport-recommend/
+大流量机场推荐,高用量场景,P2-二级,较弱,适合高清视频与多设备同步场景,/articles/high-traffic-airport-recommend/
+IPLC和IEPL区别,技术科普,P2-技术,jichangssr有专项分析,通俗对比内网专线与以太网专线,/articles/iplc-vs-iepl/
+节点延迟高怎么办,故障排查,P2-技术,知识库有覆盖,结合小火箭Ping/TCPing测速误区排查,/articles/high-latency-troubleshooting/
+DNS异常排查,故障排查,P2-技术,jichangssr有专项诊断,iOS下DoH/DoT与Fake-IP防泄漏排查,/articles/dns-troubleshooting/
+订阅更新失败怎么办,故障排查,P2-技术,知识库有覆盖,排查机场域名被墙/代理更新开关/UA问题,/articles/subscription-update-failed/
+iPhone网络代理设置,技术配置,P2-技术,较少独立成篇,系统Wi-Fi HTTP代理与VPN描述文件解析,/articles/iphone-proxy-settings/
+TUN模式和系统代理区别,技术配置,P2-技术,偏桌面端Clash介绍,专注iOS NEPacketTunnelProvider机制解析,/articles/tun-vs-system-proxy/

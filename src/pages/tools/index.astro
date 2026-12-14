@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="实用工具：Shadowrocket 订阅检测与流量倍率计算器"
+  description="纯本地运行的 Shadowrocket 实用工具箱：订阅链接格式体检（不上传服务器）、流量倍率真实可用 GB 计算器与 iPhone 购买前核对清单。"
+  canonicalPath="/tools/"
+>
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">iOS Utility Box</span>
+          <h1 class="section-title">Shadowrocket 实用工具箱</h1>
+          <p class="section-desc">
+            所有检测与计算均在你的浏览器本地完成，不会向任何服务器发送或保存你的机场订阅地址。
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Tool 1: Multiplier Calculator -->
+        <div class="glass-3d tool-card">
+          <span class="pill pill-blue">本地计算</span>
+          <h2>流量倍率与真实单价计算器</h2>
+          <p class="tool-desc">输入机场套餐标称月流量、月付价格与常用节点倍率，立即算出实际可用流量与每 GB 成本。</p>
+
+          <div class="calc-form">
+            <label>
+              <span>标称月流量（GB）</span>
+              <input type="number" id="calc-gb" value="100" min="1" step="1" />
+            </label>
+            <label>
+              <span>节点倍率（例如 1、1.5、2）</span>
+              <input type="number" id="calc-mult" value="1.5" min="0.1" step="0.1" />
+            </label>
+            <label>
+              <span>月付价格（元）</span>
+              <input type="number" id="calc-price" value="20" min="1" step="0.5" />
+            </label>
+          </div>
+
+          <div class="calc-result" id="calc-output">
+            <div><small>实际可用流量</small><strong id="res-real-gb">66.7 GB</strong></div>
+            <div><small>实际每 GB 成本</small><strong id="res-per-gb">0.30 元/GB</strong></div>
+          </div>
+        </div>
+
+        <!-- Tool 2: Subscription URL Checker -->
+        <div class="glass-3d tool-card">
+          <span class="pill pill-mint">纯本地校验</span>
+          <h2>订阅链接格式体检器</h2>
+          <p class="tool-desc">粘贴订阅地址（仅本地检查空格、协议头与编码问题），排查导致小火箭导入失败的常见格式错误。</p>
+
+          <textarea
+            id="sub-input"
+            rows="3"
+            placeholder="在此粘贴 https://... 或 shadowrocket://... 链接进行本地格式体检"
+            class="sub-textarea"
+          ></textarea>
+          <button type="button" id="sub-check-btn" class="btn btn-primary btn-sm">开始本地检查</button>
+          <div id="sub-result" class="sub-result">等待输入链接...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const gbInput = document.getElementById('calc-gb');
+    const multInput = document.getElementById('calc-mult');
+    const priceInput = document.getElementById('calc-price');
+    const realGbEl = document.getElementById('res-real-gb');
+    const perGbEl = document.getElementById('res-per-gb');
+
+    function updateCalc() {
+      const gb = parseFloat(gbInput.value) || 0;
+      const mult = parseFloat(multInput.value) || 1;
+      const price = parseFloat(priceInput.value) || 0;
+      const realGb = mult > 0 ? gb / mult : 0;
+      const perGb = realGb > 0 ? price / realGb : 0;
+      realGbEl.textContent = realGb.toFixed(1) + ' GB';
+      perGbEl.textContent = perGb.toFixed(2) + ' 元/GB';
+    }
+
+    [gbInput, multInput, priceInput].forEach((el) => el && el.addEventListener('input', updateCalc));
+    updateCalc();
+
+    const subInput = document.getElementById('sub-input');
+    const subBtn = document.getElementById('sub-check-btn');
+    const subRes = document.getElementById('sub-result');
+
+    if (subBtn && subInput && subRes) {
+      subBtn.addEventListener('click', () => {
+        const raw = subInput.value;
+        const trimmed = raw.trim();
+        if (!trimmed) {
+          subRes.textContent = '请先粘贴需要检查的订阅链接。';
+          return;
+        }
+        const issues = [];
+        if (raw !== trimmed || /\s/.test(trimmed)) {
+          issues.push('检测到首尾或中间包含空格/换行，请清理后再导入 Shadowrocket。');
+        }
+        if (!/^https?:\/\//i.test(trimmed) && !/^shadowrocket:\/\//i.test(trimmed)) {
+          issues.push('链接未以 https://、http:// 或 shadowrocket:// 开头，可能复制不完整。');
+        }
+        if (/^http:\/\//i.test(trimmed)) {
+          issues.push('提示：当前为明文 HTTP 订阅地址，建议确认官网是否提供 HTTPS 版本。');
+        }
+        if (issues.length === 0) {
+          subRes.textContent = '✓ 基础格式正常：未发现空格、换行或协议头缺失问题。';
+        } else {
+          subRes.textContent = issues.join(' ');
+        }
+      });
+    }
+  })();
+</script>
+
+<style>
+  .tool-card {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    align-items: flex-start;
+  }
+
+  .tool-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  .calc-form {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .calc-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-ink);
+  }
+
+  .calc-form input,
+  .sub-textarea {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    background: #ffffff;
+    font-size: 0.92rem;
+    color: var(--text-ink);
+    font-family: inherit;
+  }
+
+  .calc-result {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 14px;
+    background: var(--accent-blue-soft);
+    border: 1px solid var(--border-blue);
+  }
+
+  .calc-result small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .calc-result strong {
+    font-size: 1.25rem;
+    color: var(--accent-blue);
+  }
+
+  .sub-result {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    background: var(--bg-soft);
+    font-size: 0.9rem;
+    color: var(--text-body);
+  }
+
+  @media (max-width: 640px) {
+    .calc-form {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

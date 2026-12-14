@@ -1,0 +1,35 @@
+title,url,original_hanzi,primary_keyword,search_intent,content_gaps,duplicate_risk,sections_to_add,target_hanzi
+2026-2027机场推荐完整指南：iPhone与小火箭用户的选型框架与避坑清单,/articles/2026-2027-airport-guide/,1081,2026-2027机场推荐,综合机场选购框架与避坑决策,缺少完整14维深度结构、多场景预算矩阵、运营商路由差异与实操验收清单,低,问题背景/适用人群/多预算矩阵/运营商差异/实操步骤/风险限制/FAQ/资料来源,8000-12000
+2026-2027小火箭机场推荐：专为 Shadowrocket 优化的订阅选购指南,/articles/shadowrocket-airport-recommend/,780,小火箭机场推荐,寻找专门适配Shadowrocket的机场,缺少订阅格式技术对比、规则分流内存上限解析、节点命名规范与排障路径,低,技术原理/订阅兼容性清单/实操步骤/常见错误/替代方案/FAQ,8000-12000
+2026-2027 Shadowrocket机场推荐：协议兼容、分流规则与iOS实操全解析,/articles/shadowrocket-guide-2026-2027/,525,Shadowrocket机场推荐,英文关键词技术向选型指南,缺少VLESS/Trojan/SS/Hysteria2参数细节、TLS/SNI排错与内存限制深度分析,低,协议兼容矩阵/iOS沙盒原理/实操配置/排障流程/风险限制/FAQ,8000-12000
+iPhone / iOS 机场推荐指南：从外区 Apple ID 到小火箭日常省电配置,/articles/iphone-ios-airport-guide/,417,iPhone机场推荐,iPhone移动场景全流程选型与使用,缺少外区ID注册合规提醒、5G/Wi-Fi切换底层机制、电池耗电控制与多场景对比,低,问题背景/外区ID安全流程/省电机制/移动切网实操/常见错误/FAQ,8000-12000
+小火箭机场怎么选？新手必须核对的 6 项指标与决策顺序,/articles/how-to-choose-shadowrocket-airport/,473,小火箭如何选择合适的机场,新手决策顺序与核对方法,缺少真实下单前验真步骤、倍率陷阱案例与不同人群选择路径,低,适用人群分层/6步验真流程/倍率计算案例/风险规避/替代方案/FAQ,6000-9000
+机场和 VPN 有什么区别？iPhone 用户选传统 VPN 还是小火箭机场？,/articles/airport-vs-vpn/,463,机场和VPN的区别,对比传统商业VPN与机场代理,缺少底层协议栈对比、企业合规场景边界、分流性能实测逻辑与迁移建议,低,协议架构原理/iOS系统级对比/分流机制/适用边界/风险限制/FAQ,6000-8500
+边缘节点（EdgeNova）深度评测：Shadowrocket 订阅、套餐核验与使用指南,/articles/edgenova-deep-review/,0,边缘节点评测,全站唯一重点主推品牌深度资料与实操评测,新增深度评测文章,无,品牌背景/入口与订阅方式/已核实与待核实边界/小火箭导入实操/适用人群/风险与FAQ,6000-10000
+便宜机场推荐：低预算月付试错与小火箭备用订阅选购指南,/articles/cheap-airport-recommend/,369,便宜机场推荐,低预算月付试错与备用方案,缺少超售识别方法、低价套餐流量分配技巧与备用订阅热切换配置,低,预算分层/超售风险原理/小火箭多订阅热备实操/常见误区/FAQ,5000-8000
+稳定机场推荐：2026-2027年如何判断线路冗余与长期可用性,/articles/stable-airport-recommend/,327,稳定机场推荐,判断线路冗余与长期稳定性,缺少晚高峰路由抖动原理、多入口冗余机制、BGP/专线对比与工单验证方法,低,稳定性底层指标/多入口架构/两周验证法/风险限制/FAQ,5000-8000
+专线机场推荐：IPLC / IEPL 专线适合哪些 Shadowrocket 用户？,/articles/dedicated-line-airport-recommend/,326,专线机场推荐,评估是否需要IPLC/IEPL专线,缺少伪专线甄别方法、跨境入口延迟构成拆解与不同业务场景对比,低,专线技术原理/伪专线识别/成本倍率分析/适用场景/替代方案/FAQ,5000-8000
+月付机场推荐：为什么新手第一次买机场一定要选月付？,/articles/monthly-airport-recommend/,327,月付机场推荐,短周期试错控制风险,缺少4周分阶段验证SOP、月付续费与流量重置对齐技巧,低,月付风控逻辑/四周验证SOP/常见续费误区/FAQ,5000-8000
+年付机场推荐与风险评估：什么时候才适合买年付套餐？,/articles/annual-airport-recommend/,307,年付机场推荐,评估年付折扣与跑路风险,缺少沉没成本测算模型、年付前置条件清单与备用对冲策略,低,折扣与风险模型/前置核对清单/对冲策略/FAQ,5000-8000
+大流量机场推荐：高清视频、云同步与多设备用户的流量规划,/articles/high-traffic-airport-recommend/,256,大流量机场推荐,高流量场景配额规划与省流,缺少iOS后台耗流大户排查、流媒体码率流量表与规则分流省流配置,低,码率流量测算/iOS省流设置/多设备分配/常见错误/FAQ,5000-8000
+适合 iPhone 的机场有哪些特征？iOS 移动端体验优化清单,/articles/best-airport-for-iphone/,219,iOS机场推荐,筛选对iPhone友好的机场特征,缺少iOS 17/18/26系统网络变化、NEPacketTunnel内存机制与通知推送保活,低,iOS网络栈特征/切网重连实操/后台保活/FAQ,5000-8000
+适合 Shadowrocket 的机场怎么挑？订阅格式与节点规范解析,/articles/best-airport-for-shadowrocket/,230,Shadowrocket机场订阅,从订阅格式与节点规范选机场,缺少Base64/SIP008/Clash YAML转换差异、URL Scheme参数结构与正则分组,低,订阅格式底层原理/节点命名规范/规则配置/排障/FAQ,5000-8000
+IPLC 和 IEPL 区别是什么？机场专线架构通俗对比解析,/articles/iplc-vs-iepl/,348,IPLC和IEPL区别,理解两种专线技术差异,缺少二层透明传输与传统电路复用原理、入口BGP配合与应用场景对比,低,技术原理对比/公网中转对照/适用场景/风险/FAQ,5000-8000
+节点延迟高怎么办？Shadowrocket 测速误区与 5 步降延迟排查,/articles/high-latency-troubleshooting/,354,节点延迟高怎么办,排查高延迟与测速不准,缺少TCPing/ICMP/URL Test抓包逻辑、路由绕行与本地Wi-Fi信道干扰排查,低,测速协议原理/7步排障流程/常见误区/替代方案/FAQ,4000-8000
+DNS 异常排查：iPhone 小火箭无法解析域名与防泄漏设置指南,/articles/dns-troubleshooting/,256,小火箭DNS配置方法,解决iOS下DNS污染/无法解析与泄漏,缺少Fake-IP与Redir-Host原理、DoH/DoT配置步骤、分流DNS规则与实操排障,低,DNS解析原理/Fake-IP机制/DoH配置步骤/排障流程/常见错误/FAQ,4000-8000
+订阅更新失败怎么办？Shadowrocket 拉取节点报错全解法,/articles/subscription-update-failed/,352,Shadowrocket订阅更新失败,解决无法更新或拉取节点为空,缺少HTTP状态码解读(403/404/502/SSL)、UA伪装机制与通过代理更新实操,低,错误码对照/代理更新设置/证书与时间排查/替代方案/FAQ,4000-8000
+iPhone 网络代理设置全解：系统 Wi-Fi 代理与 VPN 描述文件区别,/articles/iphone-proxy-settings/,232,iPhone网络代理设置,理解iOS原生代理与VPN接口差异,缺少HTTP/PAC/NEPacketTunnelProvider三者权限边界与局域网共享代理实操,低,三层代理原理/局域网共享实操/冲突排查/FAQ,5000-8000
+TUN 模式和系统代理区别：iOS 与桌面端流量接管机制科普,/articles/tun-vs-system-proxy/,319,TUN模式和系统代理区别,科普虚拟网卡与系统代理差异,缺少TCP/UDP/ICMP转发差异、iOS强制IP层接管机制与兼容模式解析,低,内核转发原理/iOS机制/适用场景/常见错误/FAQ,5000-8000
+BGP 网络与中转线路全解：机场为什么需要国内入口中转？,/articles/bgp-network-guide/,0,BGP网络介绍,科普机场BGP多线入口与中转架构,新增知识中心专题文章,无,BGP路由原理/单线与多线区别/跨网QOS改善/适用场景/FAQ,5000-8000
+机场订阅格式全解：Base64、SIP008 与 Clash 配置在 iOS 上的差异,/articles/subscription-format-guide/,0,订阅格式介绍,科普常见机场订阅编码格式与兼容性,新增知识中心专题文章,无,Base64与URI格式/SIP008结构/小火箭解析逻辑/安全提醒/FAQ,5000-8000
+TLS 连接与握手超时排查：解决 iOS 代理证书与 SNI 异常,/articles/tls-connection-troubleshooting/,0,TLS连接问题,排查TLS握手失败与证书校验异常,新增排障中心文章,无,TLS握手过程/系统时间与证书链/SNI阻断识别/排障步骤/FAQ,4000-8000
+Shadowrocket 使用教程：2026-2027 iPhone 小火箭从零上手完整指南,/tutorials/shadowrocket-tutorial/,412,Shadowrocket配置教程,零基础完整配置Shadowrocket,缺少全模块参数详解、全局路由4模式实测场景、规则配置与备份还原,低,界面全解析/4种路由模式/完整配置步骤/规则与DNS/常见错误/FAQ,8000-12000
+Shadowrocket 导入订阅教程：一键导入、URL 粘贴与二维码三种方法,/tutorials/shadowrocket-import-subscription/,326,小火箭节点导入,解决订阅导入全流程与失败处理,缺少URL Scheme结构解析、剪贴板权限、多订阅分组与导入失败排障,低,三种导入实操/权限与浏览器限制/多订阅管理/排障/FAQ,8000-12000
+Shadowrocket 节点选择指南：如何看懂延迟、倍率与地区节点,/tutorials/shadowrocket-node-selection/,316,小火箭节点推荐,学会科学挑选延迟/倍率/地区节点,缺少策略组(url-test/fallback/select)配置、流媒体/AI地区匹配与测速误区,低,策略组实操/倍率与地区选择/测速误区/常见错误/FAQ,5000-8000
+Shadowrocket 常见问题汇总：闪退、断流、规则与证书疑问解答,/tutorials/shadowrocket-faq/,293,Shadowrocket常见问题,高频客户端故障与使用疑问,缺少iOS内存上限闪退原因、描述文件重建、分流规则更新与版本差异,低,客户端机制/8大高频问题深度解法/预防措施/FAQ,5000-8000
+小火箭节点超时怎么办？6 个核心原因与快速恢复步骤,/tutorials/shadowrocket-timeout-fix/,430,小火箭节点超时怎么解决,解决全线节点Timeout超时报错,缺少协议握手超时分层定位、入口/落地故障区分与应急恢复方案,低,超时原理分层/7步定位流程/本地与运营商排查/替代方案/FAQ,4000-8000
+小火箭连接成功却无法上网？DNS、分流与权限冲突排查指南,/tutorials/shadowrocket-connected-no-internet/,336,小火箭连接成功但是无法上网,解决连上VPN但打不开网页,缺少iOS蜂窝权限、全局路由直连误设、描述文件冲突与DNS劫持排查,低,隧道与DNS原理/6步排障/系统冲突清理/FAQ,4000-8000
+iPhone 上如何使用机场？苹果手机新手零基础入门全流程,/tutorials/iphone-airport-setup/,345,iPhone怎么添加机场订阅,iPhone零基础从0到1完整入门,缺少外区ID风控细节、App Store安全切换、首次VPN授权与日常省电维护,低,前置安全准备/四阶段实操/常见错误/日常维护/FAQ,5000-8000
+iOS 机场订阅导入指南：剪贴板权限、Safari 唤醒与多订阅管理技巧,/tutorials/ios-subscription-import/,272,Shadowrocket订阅链接怎么使用,iOS系统权限限制与进阶导入技巧,缺少iOS 16-26剪贴板机制、第三方浏览器拦截绕过、iPad分屏与备份迁移,低,iOS权限机制/多浏览器适配/多订阅分组/排障/FAQ,5000-8000
+iPad 上如何使用 Shadowrocket？大屏分流与多设备同步指南,/tutorials/ipad-shadowrocket-guide/,0,iPad使用教程,iPad大屏配置小火箭与iPhone配置同步,新增iOS使用中心文章,无,iPadOS网络特性/iCloud配置同步/局域网共享代理/FAQ,5000-8000
+iOS 后台运行与网络切换优化：防止 Wi-Fi/5G 切换断流指南,/tutorials/ios-background-network-switching/,0,iOS后台运行与网络切换,解决iPhone锁屏与Wi-Fi/5G切换断流,新增iOS使用中心文章,无,iOS后台挂起机制/隧道保活参数/切网重连实操/省电平衡/FAQ,5000-8000

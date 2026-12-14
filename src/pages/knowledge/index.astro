@@ -1,0 +1,268 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const articles = await getCollection('articles');
+const tutorials = await getCollection('tutorials');
+
+const resourceGroups = [
+  {
+    id: 'shadowrocket',
+    badge: 'Shadowrocket 专题',
+    accent: 'blue',
+    title: 'Shadowrocket 客户端与配置中心',
+    desc: '涵盖小火箭客户端介绍、iPhone 安装设置、订阅导入、节点选择、规则分流、DNS 配置与常见断流排查。',
+    links: [
+      { label: 'Shadowrocket 使用教程（从零上手）', href: '/tutorials/shadowrocket-tutorial/' },
+      { label: '机场订阅导入（一键 / URL / 二维码）', href: '/tutorials/shadowrocket-import-subscription/' },
+      { label: '订阅更新失败与拉取报错全解法', href: '/articles/subscription-update-failed/' },
+      { label: 'Shadowrocket 节点选择与倍率指南', href: '/tutorials/shadowrocket-node-selection/' },
+      { label: 'TUN 模式与系统代理 / 规则分流原理', href: '/articles/tun-vs-system-proxy/' },
+      { label: 'iPhone 小火箭 DNS 配置与防泄漏排查', href: '/articles/dns-troubleshooting/' },
+      { label: 'Shadowrocket 常见问题汇总（闪退/断流）', href: '/tutorials/shadowrocket-faq/' },
+      { label: '适合 Shadowrocket 的机场怎么挑', href: '/articles/best-airport-for-shadowrocket/' },
+    ],
+  },
+  {
+    id: 'ios',
+    badge: 'iOS 使用中心',
+    accent: 'violet',
+    title: 'iPhone 与 iPad 移动网络实操中心',
+    desc: '针对 iOS / iPadOS 系统网络权限、外区 ID 安全、Wi-Fi 与 5G 切换防断流以及省电隐私设置。',
+    links: [
+      { label: 'iPhone 上如何使用机场（新手入门）', href: '/tutorials/iphone-airport-setup/' },
+      { label: 'iPad 上如何使用 Shadowrocket（多设备同步）', href: '/tutorials/ipad-shadowrocket-guide/' },
+      { label: 'iOS 订阅导入：剪贴板权限与 Safari 唤醒', href: '/tutorials/ios-subscription-import/' },
+      { label: 'iOS 后台运行与 Wi-Fi/5G 切换防断流', href: '/tutorials/ios-background-network-switching/' },
+      { label: 'iPhone 网络代理设置与 VPN 描述文件解析', href: '/articles/iphone-proxy-settings/' },
+      { label: '适合 iPhone 的机场核心特征清单', href: '/articles/best-airport-for-iphone/' },
+    ],
+  },
+  {
+    id: 'airport-knowledge',
+    badge: '机场知识中心',
+    accent: 'mint',
+    title: '机场线路、协议与套餐百科',
+    desc: '系统讲解什么是机场、IPLC/IEPL 专线、BGP 多线中转、订阅编码格式、流量倍率与周期选择逻辑。',
+    links: [
+      { label: '2026—2027 机场推荐完整选型框架', href: '/articles/2026-2027-airport-guide/' },
+      { label: '机场和 VPN 有什么区别', href: '/articles/airport-vs-vpn/' },
+      { label: 'IPLC 和 IEPL 专线架构对比解析', href: '/articles/iplc-vs-iepl/' },
+      { label: 'BGP 网络与国内中转入口原理解析', href: '/articles/bgp-network-guide/' },
+      { label: '机场订阅格式全解（Base64 / SIP008）', href: '/articles/subscription-format-guide/' },
+      { label: '月付机场推荐：四周验证试错法', href: '/articles/monthly-airport-recommend/' },
+      { label: '大流量机场推荐与码率规划', href: '/articles/high-traffic-airport-recommend/' },
+      { label: '本地工具：流量倍率与单价计算器', href: '/tools/' },
+    ],
+  },
+  {
+    id: 'troubleshooting',
+    badge: '网络排障中心',
+    accent: 'coral',
+    title: '连接异常、超时与 DNS 故障诊断',
+    desc: '覆盖节点全部超时、连接成功却无法上网、TLS 握手失败、DNS 污染与高延迟的标准化排查流程。',
+    links: [
+      { label: '小火箭节点超时怎么办（分层定位）', href: '/tutorials/shadowrocket-timeout-fix/' },
+      { label: '小火箭连接成功却无法上网排查', href: '/tutorials/shadowrocket-connected-no-internet/' },
+      { label: 'DNS 异常排查与 DoH/DoT 配置', href: '/articles/dns-troubleshooting/' },
+      { label: '节点延迟高与丢包排查（TCPing vs URL Test）', href: '/articles/high-latency-troubleshooting/' },
+      { label: 'TLS 连接与握手超时 / SNI 异常排查', href: '/articles/tls-connection-troubleshooting/' },
+      { label: '订阅更新失败常见错误码全解法', href: '/articles/subscription-update-failed/' },
+    ],
+  },
+];
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.domain}/` },
+    { '@type': 'ListItem', position: 2, name: '知识与资源中心', item: `${SITE.domain}/knowledge/` },
+  ],
+};
+---
+
+<BaseLayout
+  title="资源中心：Shadowrocket 专题、iOS 使用、机场知识与网络排障"
+  description="小火箭机场推荐全站资源中心：按 Shadowrocket 专题、iOS 使用中心、机场知识中心、网络排障中心与 12 家品牌数据库系统整理，全部直达真实页面。"
+  canonicalPath="/knowledge/"
+  jsonLd={breadcrumbLd}
+>
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Resource Center</span>
+          <h1 class="section-title">全站资源与知识中心</h1>
+          <p class="section-desc">
+            共整合 {articles.length} 篇深度文章、{tutorials.length} 篇 Shadowrocket 教程与 {BRANDS.length} 家机场品牌档案，按五大主题快速直达。
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2 hub-grid">
+        {resourceGroups.map((grp) => (
+          <section class="glass-3d hub-card" id={grp.id}>
+            <span class:list={['pill', `pill-${grp.accent}`]}>{grp.badge}</span>
+            <h2>{grp.title}</h2>
+            <p class="hub-desc">{grp.desc}</p>
+            <ul class="hub-links">
+              {grp.links.map((l) => (
+                <li>
+                  <a href={l.href}>{l.label} →</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <!-- Brand Database Hub -->
+      <div class="glass-3d brand-hub-box" id="brand-database">
+        <div class="brand-hub-head">
+          <div>
+            <span class="pill pill-blue">品牌数据库</span>
+            <h2>12 家机场品牌档案与对比入口</h2>
+            <p>唯一重点主推品牌为「边缘节点」，其余 11 家提供客观档案记录与精确注册入口。</p>
+          </div>
+          <div class="brand-hub-btns">
+            <a href="/brands/" class="btn btn-primary btn-sm">全部 12 家品牌库</a>
+            <a href="/plans/" class="btn btn-secondary btn-sm">套餐与线路对比</a>
+            <a href="/articles/edgenova-deep-review/" class="btn btn-coral btn-sm">边缘节点深度评测</a>
+          </div>
+        </div>
+
+        <div class="brand-pill-grid">
+          {BRANDS.map((b) => (
+            <a href={`/brands/${b.slug}/`} class:list={['brand-chip', { primary: b.isFeaturedPrimary }]}>
+              <span>{b.name}</span>
+              <small>{b.isFeaturedPrimary ? '重点主推' : `#${b.order}`}</small>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hub-grid {
+    margin-bottom: 2rem;
+  }
+
+  .hub-card {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .hub-card h2 {
+    font-size: 1.3rem;
+  }
+
+  .hub-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  .hub-links {
+    list-style: none;
+    margin: 0.35rem 0 0;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .hub-links li a {
+    display: block;
+    padding: 0.55rem 0.85rem;
+    border-radius: 11px;
+    background: var(--bg-soft);
+    color: var(--text-ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .hub-links li a:hover {
+    background: var(--accent-blue-soft);
+    color: var(--accent-blue);
+  }
+
+  .brand-hub-box {
+    padding: 1.85rem;
+  }
+
+  .brand-hub-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .brand-hub-head h2 {
+    margin: 0.55rem 0 0.35rem;
+    font-size: 1.35rem;
+  }
+
+  .brand-hub-head p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  .brand-hub-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .brand-pill-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .brand-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.72rem 0.95rem;
+    border-radius: 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-ink);
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+
+  .brand-chip.primary {
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border-color: var(--border-blue);
+    color: var(--accent-blue);
+  }
+
+  .brand-chip small {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 900px) {
+    .brand-pill-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .brand-pill-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

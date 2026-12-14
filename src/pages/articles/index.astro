@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const articles = await getCollection('articles');
+const categoryMap = {
+  pillar: '核心支柱',
+  buying: '选购对比',
+  knowledge: '网络知识',
+} as const;
+
+const itemListLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026-2027 小火箭机场推荐深度文章库',
+  numberOfItems: articles.length,
+  itemListElement: articles.map((a, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: a.data.title,
+    url: `${SITE.domain}/articles/${a.id}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="深度文章与机场选购指南"
+  description="汇总 2026-2027 机场推荐、小火箭机场选购、月付/年付对比、IPLC/IEPL 专线科普与网络排障深度文章。"
+  canonicalPath="/articles/"
+  jsonLd={itemListLd}
+>
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Editorial Library</span>
+          <h1 class="section-title">深度文章与机场选购指南</h1>
+          <p class="section-desc">
+            共收录 {articles.length} 篇原创文章，每篇围绕独立搜索意图编写，涵盖 2026-2027 核心选型、iPhone 场景与网络技术解析。
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        {articles.map((art) => (
+          <a href={`/articles/${art.id}/`} class="glass-3d art-card">
+            <div class="art-top">
+              <span class="pill pill-blue">{categoryMap[art.data.category]}</span>
+              <span class="pill pill-neutral">{art.data.primaryKeyword}</span>
+            </div>
+            <h2>{art.data.title}</h2>
+            <p>{art.data.description}</p>
+            <div class="art-meta">
+              <span>更新：{art.data.updatedAt}</span>
+              <span>约 {art.data.readingTime}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .art-card {
+    padding: 1.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: inherit;
+  }
+
+  .art-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .art-card h2 {
+    font-size: 1.14rem;
+    line-height: 1.38;
+  }
+
+  .art-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  .art-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+</style>

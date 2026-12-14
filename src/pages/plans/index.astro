@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+---
+
+<BaseLayout
+  title="套餐与线路对比：月付、年付、IPLC/IEPL 与 iPhone 适配"
+  description="对比月付机场、年付机场、IPLC/IEPL 专线与适合 iPhone Shadowrocket 的机场套餐维度，帮助新手避开倍率陷阱与长周期风险。"
+  canonicalPath="/plans/"
+>
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Plans & Routing</span>
+          <h1 class="section-title">机场套餐与线路对比指南</h1>
+          <p class="section-desc">
+            从计费周期（月付 vs 年付）、传输架构（IPLC / IEPL vs 中转）以及 Shadowrocket 订阅兼容性三个维度拆解选购要点。
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-4 tier-grid">
+        <div class="glass-3d tier-card">
+          <span class="pill pill-blue">新手推荐</span>
+          <h2>月付机场</h2>
+          <p>单次投入低，适合先在自家宽带与 5G 蜂窝网络下验证小火箭连通性与晚高峰表现，确认满意后再考虑续费。</p>
+          <a href="/articles/monthly-airport-recommend/" class="btn btn-secondary btn-sm">阅读月付选购指南 →</a>
+        </div>
+
+        <div class="glass-3d tier-card">
+          <span class="pill pill-violet">长期折算</span>
+          <h2>年付机场</h2>
+          <p>折算单月均价通常更低，但需承担长周期运营不确定性风险。建议仅在充分体验过月付后，再考虑主力品牌年付。</p>
+          <a href="/articles/annual-airport-recommend/" class="btn btn-secondary btn-sm">阅读年付风险评估 →</a>
+        </div>
+
+        <div class="glass-3d tier-card">
+          <span class="pill pill-coral">低延迟架构</span>
+          <h2>IPLC / IEPL 专线</h2>
+          <p>通过跨境内网或以太网专线传输，减少公网国际出口拥堵对丢包的影响，通常带有较高流量倍率或更高单价。</p>
+          <a href="/articles/iplc-vs-iepl/" class="btn btn-secondary btn-sm">IPLC 与 IEPL 区别 →</a>
+        </div>
+
+        <div class="glass-3d tier-card">
+          <span class="pill pill-mint">iOS 专属</span>
+          <h2>适合 iPhone / 小火箭</h2>
+          <p>重点考察是否提供标准通用订阅、节点命名是否清晰、是否支持规则分流以及在 iOS 锁屏切网时的重连表现。</p>
+          <a href="/articles/iphone-ios-airport-guide/" class="btn btn-secondary btn-sm">iPhone 机场指南 →</a>
+        </div>
+      </div>
+
+      <div class="glass-3d table-wrap">
+        <h2>12 家收录品牌套餐与线路核验总表</h2>
+        <div class="table-scroll">
+          <table class="plans-table">
+            <thead>
+              <tr>
+                <th>品牌</th>
+                <th>套餐说明</th>
+                <th>价格参考</th>
+                <th>流量与周期</th>
+                <th>线路类型</th>
+                <th>详情</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BRANDS.map((b) => (
+                <tr>
+                  <td><strong>{b.name}</strong> {b.isFeaturedPrimary && <span class="pill pill-coral">主推</span>}</td>
+                  <td>{b.plansSummary}</td>
+                  <td>{b.price}</td>
+                  <td>{b.monthlyTraffic} / {b.trafficCycle}</td>
+                  <td>{b.routeType}</td>
+                  <td><a href={`/brands/${b.slug}/`}>查看档案</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tier-grid {
+    margin-bottom: 2rem;
+  }
+
+  .tier-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+
+  .tier-card h2 {
+    font-size: 1.25rem;
+  }
+
+  .tier-card p {
+    font-size: 0.92rem;
+    color: var(--text-body);
+    flex: 1;
+  }
+
+  .table-wrap {
+    padding: 1.75rem;
+  }
+
+  .table-wrap h2 {
+    margin-bottom: 1.15rem;
+  }
+
+  .plans-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .plans-table th,
+  .plans-table td {
+    padding: 0.8rem 0.85rem;
+    border-bottom: 1px solid var(--border-subtle);
+    text-align: left;
+  }
+
+  .plans-table th {
+    background: var(--bg-soft);
+    color: var(--text-ink);
+  }
+</style>

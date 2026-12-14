@@ -1,0 +1,21 @@
+competitor,url,page_type,title_or_label,notes
+fanqiangjichang.cc,https://fanqiangjichang.cc/,首页,2026年12月机场推荐与排行榜：12家机场品牌评测、套餐价格对比与选购指南,含1-12顶部目录、快速对比表、汇总表、12段连续评测与6条FAQ
+fanqiangjichang.cc,https://fanqiangjichang.cc/recommend/,栏目页,机场推荐,汇总推荐逻辑与筛选入口
+fanqiangjichang.cc,https://fanqiangjichang.cc/ranking/,排行榜主页面,机场排行榜,下设 stable/cheap/value/monthly/dedicated 5个子榜
+fanqiangjichang.cc,https://fanqiangjichang.cc/brands/,品牌目录,品牌评测,收录12家机场品牌档案
+fanqiangjichang.cc,https://fanqiangjichang.cc/brands/bianyuanjiedian/,品牌详情,边缘节点评测,全站主推品牌
+fanqiangjichang.cc,https://fanqiangjichang.cc/plans/,对比工具页,套餐价格,按周期对比套餐与一次性流量包
+fanqiangjichang.cc,https://fanqiangjichang.cc/guides/beginner-buying-checklist/,选购指南,新手机场购买指南与付款前10项检查清单,核心避坑指南
+fanqiangjichang.cc,https://fanqiangjichang.cc/knowledge/shadowrocket-ios-guide/,客户端教程,iOS 小火箭教程,竞品中仅作为知识库9篇文章之一
+fanqiangjichang.cc,https://fanqiangjichang.cc/faq/,问答中心,FAQ,共80条问答
+fanqiangjichang.cc,https://fanqiangjichang.cc/sitemap.xml,站点地图,XML Sitemap,共48个URL
+jichangssr.vip,https://jichangssr.vip/,首页,机场推荐与机场排行榜 - 稳定机场、靠谱机场及深度评测,Hero右侧主推边缘节点，含12家交互筛选卡片
+jichangssr.vip,https://jichangssr.vip/recommend/,栏目页,机场推荐,2026推荐入口
+jichangssr.vip,https://jichangssr.vip/ranking/,排行榜页,机场排行榜,含综合/稳定/性价比/月付4个锚点分区
+jichangssr.vip,https://jichangssr.vip/airports/bianyuan-jiedian/,品牌详情,边缘节点档案,全站主推 #01
+jichangssr.vip,https://jichangssr.vip/plans/,对比工具页,套餐价格大全,支持按品牌筛选套餐
+jichangssr.vip,https://jichangssr.vip/compare/,横向对比页,品牌横向对比,支持 ?a=<slug> 对比参数
+jichangssr.vip,https://jichangssr.vip/articles/edgenova-deep-review/,深度文章,边缘节点怎么样？套餐、IPLC线路与品牌资料深度评测,品牌深度评测文章
+jichangssr.vip,https://jichangssr.vip/clients/clash-verge-rev/,客户端中心,Clash Verge Rev 配置教程,竞品侧重桌面端客户端
+jichangssr.vip,https://jichangssr.vip/knowledge/,知识库,机场知识库,下设6个分类共55+篇教程与百科
+jichangssr.vip,https://jichangssr.vip/sitemap.xml,站点地图,XML Sitemap,共104个URL

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="skyDisc" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="rocketBody" x1="20" y1="12" x2="44" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="24" y1="42" x2="14" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff6b4a"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="18" fill="url(#skyDisc)" stroke="#bfdbfe" stroke-width="1.5"/>
+  <ellipse cx="32" cy="34" rx="22" ry="9" transform="rotate(-28 32 34)" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.75"/>
+  <circle cx="49" cy="17" r="2.5" fill="#7c3aed" opacity="0.8"/>
+  <path d="M21 41 L14 51 L25 45 Z" fill="url(#flame)"/>
+  <path d="M44 16 C35 16 25 23 20 35 L29 44 C41 39 48 29 48 20 C48 17.5 46.5 16 44 16 Z" fill="url(#rocketBody)"/>
+  <path d="M21 31 L14 33 L19 40 Z" fill="#1e40af"/>
+  <path d="M33 43 L31 50 L24 45 Z" fill="#1e40af"/>
+  <circle cx="35" cy="29" r="4.5" fill="#ffffff"/>
+  <circle cx="35" cy="29" r="2.2" fill="#10b981"/>
+</svg>

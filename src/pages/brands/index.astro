@@ -1,0 +1,272 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandMonogram from '../../components/BrandMonogram.astro';
+import { BRANDS, PRIMARY_BRAND, SECONDARY_BRANDS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const itemListLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '12家机场品牌收录库（Shadowrocket 适配）',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: b.name,
+    url: `${SITE.domain}/brands/${b.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="12家机场品牌库与 Shadowrocket 适配档案"
+  description="完整收录 12 家机场品牌资料，唯一重点主推边缘节点，其余 11 家客观记录套餐、订阅兼容性与官方注册入口，面向 iPhone / Shadowrocket 用户。"
+  canonicalPath="/brands/"
+  jsonLd={itemListLd}
+>
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">12 Brand Directory</span>
+          <h1 class="section-title">12 家机场品牌库与 iOS 适配档案</h1>
+          <p class="section-desc">
+            本站唯一重点主推品牌为「边缘节点」；其余 11 家品牌均按统一标准客观收录，未公开核实的字段均明确标注“待核实”，不虚构测速与排行评分。
+          </p>
+        </div>
+      </div>
+
+      <!-- Primary Featured Card -->
+      <div class="primary-spotlight glass-3d">
+        <div class="spotlight-main">
+          <BrandMonogram
+            slug={PRIMARY_BRAND.slug}
+            name={PRIMARY_BRAND.name}
+            monogram={PRIMARY_BRAND.monogram}
+            color={PRIMARY_BRAND.accentColor}
+            size="lg"
+            isPrimary={true}
+          />
+          <div>
+            <div class="badge-row">
+              <span class="pill pill-coral">全站唯一重点主推</span>
+              <span class="pill pill-blue">Shadowrocket 优先适配</span>
+              <span class="pill pill-mint">核验：{PRIMARY_BRAND.verifiedAt}</span>
+            </div>
+            <h2>{PRIMARY_BRAND.name}（{PRIMARY_BRAND.englishName}）</h2>
+            <p>{PRIMARY_BRAND.summary}</p>
+          </div>
+        </div>
+        <div class="spotlight-actions">
+          <a href={`/brands/${PRIMARY_BRAND.slug}/`} class="btn btn-secondary">查看完整档案</a>
+          <a
+            href={PRIMARY_BRAND.registerUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener"
+            class="btn btn-coral"
+          >
+            立即前往边缘节点注册 ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="filter-bar" role="group" aria-label="品牌标签筛选">
+        <button type="button" class="filter-btn active" data-filter="all">全部 12 家</button>
+        <button type="button" class="filter-btn" data-filter="iphone">适合 iPhone</button>
+        <button type="button" class="filter-btn" data-filter="monthly">月付参考</button>
+        <button type="button" class="filter-btn" data-filter="stable">稳定向</button>
+        <button type="button" class="filter-btn" data-filter="cheap">低门槛向</button>
+        <button type="button" class="filter-btn" data-filter="dedicated">专线向</button>
+      </div>
+
+      <!-- Other 11 Brands Grid -->
+      <div class="grid-3" id="brand-grid">
+        {SECONDARY_BRANDS.map((brand) => (
+          <article
+            class="glass-3d brand-card"
+            data-tags={brand.categoryTags.join(',')}
+          >
+            <div class="card-head">
+              <BrandMonogram slug={brand.slug} name={brand.name} monogram={brand.monogram} color={brand.accentColor} size="md" />
+              <div>
+                <span class="order-num">#{brand.order} 收录品牌</span>
+                <h3>{brand.name}</h3>
+                <span class="en-name">{brand.englishName}</span>
+              </div>
+            </div>
+            <p class="card-tagline">{brand.tagline}</p>
+            <div class="tag-row">
+              <span class="pill pill-blue">{brand.shadowrocketFit.slice(0, 12)}</span>
+              <span class="pill pill-neutral">价格：{brand.price.includes('待核实') ? '待核实' : brand.price}</span>
+            </div>
+            <div class="card-actions">
+              <a href={`/brands/${brand.slug}/`} class="btn btn-secondary btn-sm">详情档案</a>
+              <a
+                href={brand.registerUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="btn btn-primary btn-sm"
+              >
+                官方注册 ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const btns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#brand-grid .brand-card');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter') || 'all';
+        cards.forEach((card) => {
+          const tags = (card.getAttribute('data-tags') || '').split(',');
+          if (filter === 'all' || tags.includes(filter)) {
+            card.removeAttribute('hidden');
+          } else {
+            card.setAttribute('hidden', 'true');
+          }
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .primary-spotlight {
+    padding: 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(239, 246, 255, 0.92) 100%);
+    border: 1.5px solid rgba(37, 99, 235, 0.34);
+    box-shadow: var(--shadow-3d-md);
+  }
+
+  .spotlight-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    max-width: 760px;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .spotlight-main h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .spotlight-main p {
+    font-size: 0.95rem;
+    color: var(--text-body);
+  }
+
+  .spotlight-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .filter-btn {
+    padding: 0.48rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: #ffffff;
+    color: var(--text-body);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .filter-btn.active,
+  .filter-btn:hover {
+    background: var(--accent-blue);
+    color: #ffffff;
+    border-color: var(--accent-blue);
+  }
+
+  .brand-card {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .order-num {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: block;
+  }
+
+  .card-head h3 {
+    font-size: 1.15rem;
+  }
+
+  .en-name {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .card-tagline {
+    font-size: 0.9rem;
+    color: var(--text-body);
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 0.6rem;
+    padding-top: 0.4rem;
+  }
+
+  .card-actions .btn {
+    flex: 1;
+  }
+
+  @media (max-width: 600px) {
+    .spotlight-main {
+      flex-direction: column;
+    }
+    .primary-spotlight {
+      padding: 1.35rem;
+    }
+  }
+</style>

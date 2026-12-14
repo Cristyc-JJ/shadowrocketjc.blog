@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <defs>
+    <linearGradient id="ogBg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fcfdff"/>
+      <stop offset="55%" stop-color="#eef4ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="ogCard" x1="60" y1="60" x2="1140" y2="570" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#f8faff" stop-opacity="0.78"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ogBg)"/>
+  <circle cx="960" cy="190" r="240" fill="#93c5fd" opacity="0.28"/>
+  <circle cx="240" cy="520" r="200" fill="#c4b5fd" opacity="0.22"/>
+  <rect x="64" y="64" width="1072" height="502" rx="36" fill="url(#ogCard)" stroke="#bfdbfe" stroke-width="2"/>
+  <g transform="translate(860, 175) rotate(24)">
+    <path d="M0 -95 C26 -62 34 -18 30 62 L-30 62 C-34 -18 -26 -62 0 -95 Z" fill="#2563eb"/>
+    <path d="M-28 34 L-52 72 L-24 62 Z" fill="#1d4ed8"/>
+    <path d="M28 34 L52 72 L24 62 Z" fill="#1d4ed8"/>
+    <circle cx="0" cy="-6" r="14" fill="#ffffff"/>
+    <circle cx="0" cy="-6" r="7" fill="#10b981"/>
+    <path d="M-14 66 L0 112 L14 66 Z" fill="#ff6b4a"/>
+  </g>
+  <rect x="120" y="138" width="230" height="38" rx="19" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="142" y="163" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#2563eb">shadowrocketjc.blog</text>
+  <text x="120" y="255" font-family="system-ui, -apple-system, PingFang SC, Microsoft YaHei, sans-serif" font-size="52" font-weight="800" fill="#0f172a">小火箭机场推荐</text>
+  <text x="120" y="325" font-family="system-ui, -apple-system, PingFang SC, Microsoft YaHei, sans-serif" font-size="34" font-weight="700" fill="#1e293b">2026-2027 Shadowrocket 机场与 iOS 订阅指南</text>
+  <text x="120" y="392" font-family="system-ui, -apple-system, PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#475569">12家机场品牌收录 · 边缘节点重点主推 · iPhone 订阅导入与排障教程</text>
+  <rect x="120" y="445" width="175" height="44" rx="22" fill="#2563eb"/>
+  <text x="148" y="473" font-family="system-ui, -apple-system, PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#ffffff">2026-2027 推荐</text>
+  <rect x="312" y="445" width="175" height="44" rx="22" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="342" y="473" font-family="system-ui, -apple-system, PingFang SC, sans-serif" font-size="18" font-weight="700" fill="#ea580c">iOS / 小火箭</text>
+</svg>

@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+import { FOOTER_LINKS, TOPIC_CARDS } from '../../data/site';
+
+const articles = await getCollection('articles');
+const tutorials = await getCollection('tutorials');
+---
+
+<BaseLayout
+  title="HTML 站点地图（Sitemap）"
+  description="浏览小火箭机场推荐（shadowrocketjc.blog）全部页面索引：12家机场品牌、专题栏目、深度文章、Shadowrocket 教程与站点说明。"
+  canonicalPath="/sitemap/"
+>
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Site Index</span>
+          <h1 class="section-title">全站 HTML 站点地图</h1>
+          <p class="section-desc">
+            快速访问全站所有公开页面。搜索引擎抓取请使用 <a href="/sitemap-index.xml">/sitemap-index.xml</a>。
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-3d map-card">
+          <h2>12 家机场品牌档案</h2>
+          <ul>
+            {BRANDS.map((b) => (
+              <li><a href={`/brands/${b.slug}/`}>{b.name}（{b.englishName}）{b.isFeaturedPrimary ? ' — 唯一重点主推' : ''}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="glass-3d map-card">
+          <h2>Shadowrocket 教程中心（{tutorials.length} 篇）</h2>
+          <ul>
+            {tutorials.map((t) => (
+              <li><a href={`/tutorials/${t.id}/`}>{t.data.title}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="glass-3d map-card">
+          <h2>深度文章与知识库（{articles.length} 篇）</h2>
+          <ul>
+            {articles.map((a) => (
+              <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="glass-3d map-card">
+          <h2>核心专题与站点说明</h2>
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/recommend/">2026-2027 机场推荐</a></li>
+            <li><a href="/plans/">套餐与线路对比</a></li>
+            <li><a href="/tools/">实用工具箱</a></li>
+            <li><a href="/faq/">FAQ 常见问题</a></li>
+            <li><a href="/search/">全站搜索</a></li>
+            {TOPIC_CARDS.map((t) => (
+              <li><a href={t.href}>{t.title}</a></li>
+            ))}
+            {FOOTER_LINKS.legal.map((l) => (
+              <li><a href={l.href}>{l.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .map-card {
+    padding: 1.5rem;
+  }
+
+  .map-card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .map-card ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.92rem;
+  }
+</style>

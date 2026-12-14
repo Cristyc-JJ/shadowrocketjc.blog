@@ -1,0 +1,414 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandMonogram from '../../components/BrandMonogram.astro';
+import { BRANDS, type BrandRecord } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandRecord;
+}
+
+const { brand } = Astro.props;
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.domain}/` },
+    { '@type': 'ListItem', position: 2, name: '12家品牌', item: `${SITE.domain}/brands/` },
+    { '@type': 'ListItem', position: 3, name: brand.name, item: `${SITE.domain}/brands/${brand.slug}/` },
+  ],
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: brand.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const relatedBrands = BRANDS.filter((b) => b.slug !== brand.slug).slice(0, 4);
+---
+
+<BaseLayout
+  title={`${brand.name}（${brand.englishName}）档案与 Shadowrocket 订阅配置说明`}
+  description={`${brand.name}品牌档案：${brand.summary.slice(0, 120)}`}
+  canonicalPath={`/brands/${brand.slug}/`}
+  ogType="article"
+  jsonLd={[breadcrumbLd, faqLd]}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <a href="/brands/">12家品牌</a>
+        <span>/</span>
+        <span>{brand.name}</span>
+      </nav>
+
+      <div class:list={['brand-hero glass-3d', { 'is-primary-brand': brand.isFeaturedPrimary }]}>
+        <div class="brand-hero-top">
+          <div class="brand-id">
+            <BrandMonogram
+              slug={brand.slug}
+              name={brand.name}
+              monogram={brand.monogram}
+              color={brand.accentColor}
+              size="lg"
+              isPrimary={brand.isFeaturedPrimary}
+            />
+            <div>
+              <div class="brand-badges">
+                {brand.isFeaturedPrimary ? (
+                  <span class="pill pill-coral">全站唯一重点推荐</span>
+                ) : (
+                  <span class="pill pill-neutral">12家品牌档案 #{brand.order}</span>
+                )}
+                <span class="pill pill-blue">适配 Shadowrocket</span>
+                <span class="pill pill-mint">最近核验：{brand.verifiedAt}</span>
+              </div>
+              <h1 class="brand-title">{brand.name}（{brand.englishName}）</h1>
+              <p class="brand-tagline">{brand.tagline}</p>
+            </div>
+          </div>
+
+          <div class="brand-cta-group">
+            <a
+              href={brand.registerUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              class:list={['btn', brand.isFeaturedPrimary ? 'btn-coral' : 'btn-primary']}
+            >
+              前往 {brand.name} 注册入口 ↗
+            </a>
+            <a href="/tutorials/shadowrocket-import-subscription/" class="btn btn-secondary">
+              查看小火箭导入教程
+            </a>
+          </div>
+        </div>
+
+        <p class="brand-summary">{brand.summary}</p>
+      </div>
+
+      <div class="brand-detail-grid">
+        <!-- 25 Fields Complete Profile Table -->
+        <div class="glass-3d spec-card">
+          <h2>完整品牌档案与核验清单</h2>
+          <p class="spec-note">
+            资料原则：仅录入公开可核实信息，无证据字段统一标注“待核实”；推广注册链接不冒充经独立核验的官方主页。
+          </p>
+          <div class="table-scroll">
+            <table class="spec-table">
+              <tbody>
+                <tr><th>中文品牌名称</th><td>{brand.name}</td></tr>
+                <tr><th>英文名称</th><td>{brand.englishName}</td></tr>
+                <tr><th>服务定位</th><td>{brand.positioning}</td></tr>
+                <tr><th>运营信息</th><td>{brand.operationInfo}</td></tr>
+                <tr><th>官网 / 入口说明</th><td>{brand.entryInfo}</td></tr>
+                <tr><th>套餐价格</th><td>{brand.price}</td></tr>
+                <tr><th>月付 / 年付 / 一次性</th><td>{brand.billingOptions}</td></tr>
+                <tr><th>流量额度与周期</th><td>{brand.monthlyTraffic} / {brand.trafficCycle}</td></tr>
+                <tr><th>流量倍率</th><td>{brand.multiplier}</td></tr>
+                <tr><th>线路类型</th><td>{brand.routeType}</td></tr>
+                <tr><th>协议支持</th><td>{brand.protocols}</td></tr>
+                <tr><th>节点地区</th><td>{brand.regions}</td></tr>
+                <tr><th>客户端支持</th><td>{brand.clients}</td></tr>
+                <tr><th>同时在线设备数</th><td>{brand.deviceLimit}</td></tr>
+                <tr><th>支付方式</th><td>{brand.paymentMethods}</td></tr>
+                <tr><th>退款规则</th><td>{brand.refundPolicy}</td></tr>
+                <tr><th>试用政策</th><td>{brand.trialPolicy}</td></tr>
+                <tr><th>客服与维护方式</th><td>{brand.supportMethod}</td></tr>
+                <tr><th>适合使用场景</th><td>{brand.useCases.join('、')}</td></tr>
+                <tr><th>资料来源</th><td>{brand.dataSource}</td></tr>
+                <tr><th>最近核验时间</th><td>{brand.verifiedAt}</td></tr>
+                <tr><th>精确注册入口</th><td><a href={brand.registerUrl} target="_blank" rel="nofollow sponsored noopener">点击跳转注册入口 ↗</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pros/Cons, Shadowrocket Config, FAQ -->
+        <div class="side-stack">
+          <div class="glass-3d side-card">
+            <h3>优点与需留意之处</h3>
+            <p class="sub-label">优点与特点</p>
+            <ul class="check-list">
+              {brand.pros.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <p class="sub-label" style="margin-top: 1rem;">不足与注意事项</p>
+            <ul class="check-list">
+              {brand.cons.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="glass-3d side-card">
+            <h3>Shadowrocket 配置说明</h3>
+            <ol class="step-list">
+              {brand.shadowrocketGuide.map((step) => (
+                <li>{step}</li>
+              ))}
+            </ol>
+          </div>
+
+          <div class="glass-3d side-card">
+            <h3>{brand.name} 常见问题</h3>
+            <div class="mini-faq">
+              {brand.faq.map((f) => (
+                <details open>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="related-wrap" data-pagefind-ignore>
+        <h2>其他收录品牌档案</h2>
+        <div class="grid-4">
+          {relatedBrands.map((b) => (
+            <a href={`/brands/${b.slug}/`} class="glass-3d related-card">
+              <div class="related-top">
+                <BrandMonogram slug={b.slug} name={b.name} monogram={b.monogram} color={b.accentColor} size="sm" isPrimary={b.isFeaturedPrimary} />
+                <div>
+                  <strong>{b.name}</strong>
+                  <span>{b.englishName}</span>
+                </div>
+              </div>
+              <p>{b.tagline}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 1.4rem;
+    flex-wrap: wrap;
+  }
+
+  .brand-hero {
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .brand-hero.is-primary-brand {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(239, 246, 255, 0.9) 100%);
+    border: 1.5px solid rgba(37, 99, 235, 0.35);
+    box-shadow: var(--shadow-3d-md);
+  }
+
+  .brand-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .brand-id {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.15rem;
+  }
+
+  .brand-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .brand-title {
+    font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+    font-weight: 800;
+  }
+
+  .brand-tagline {
+    margin-top: 0.35rem;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+  }
+
+  .brand-cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .brand-summary {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-body);
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .brand-detail-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .spec-card,
+  .side-card {
+    padding: 1.6rem;
+  }
+
+  .spec-card h2,
+  .side-card h3 {
+    margin-bottom: 0.75rem;
+  }
+
+  .spec-note {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  .spec-table th,
+  .spec-table td {
+    padding: 0.72rem 0.85rem;
+    border-bottom: 1px solid var(--border-subtle);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .spec-table th {
+    width: 34%;
+    color: var(--text-ink);
+    font-weight: 700;
+    background: rgba(242, 246, 252, 0.7);
+  }
+
+  .side-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .sub-label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    margin-bottom: 0.45rem;
+  }
+
+  .check-list,
+  .step-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.94rem;
+  }
+
+  .mini-faq details {
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.75rem 0;
+  }
+
+  .mini-faq details:last-child {
+    border-bottom: none;
+  }
+
+  .mini-faq summary {
+    font-weight: 700;
+    color: var(--text-ink);
+    cursor: pointer;
+    margin-bottom: 0.4rem;
+  }
+
+  .mini-faq p {
+    font-size: 0.9rem;
+    color: var(--text-body);
+  }
+
+  .related-wrap {
+    margin-top: 3rem;
+  }
+
+  .related-wrap h2 {
+    margin-bottom: 1.25rem;
+    font-size: 1.35rem;
+  }
+
+  .related-card {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: inherit;
+  }
+
+  .related-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .related-top strong {
+    display: block;
+    color: var(--text-ink);
+  }
+
+  .related-top span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .related-card p {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 920px) {
+    .brand-detail-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .brand-hero,
+    .spec-card,
+    .side-card {
+      padding: 1.25rem;
+    }
+    .brand-id {
+      flex-direction: column;
+    }
+  }
+</style>

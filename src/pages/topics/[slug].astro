@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandMonogram from '../../components/BrandMonogram.astro';
+import { BRANDS, PRIMARY_BRAND } from '../../data/brands';
+import { TOPIC_CARDS } from '../../data/site';
+
+export function getStaticPaths() {
+  return TOPIC_CARDS.map((t) => ({
+    params: { slug: t.slug },
+    props: { topic: t },
+  }));
+}
+
+const { topic } = Astro.props;
+
+const tagMap: Record<string, string> = {
+  'shadowrocket-airport': 'shadowrocket',
+  'iphone-airport': 'iphone',
+  'shadowrocket-subscription': 'shadowrocket',
+  'stable-airport': 'stable',
+  'cheap-airport': 'cheap',
+  'dedicated-line-airport': 'dedicated',
+};
+
+const tag = tagMap[topic.slug] || 'shadowrocket';
+const matchedBrands = BRANDS.filter((b) => !b.isFeaturedPrimary && b.categoryTags.includes(tag as never));
+const displayBrands = matchedBrands.length > 0 ? matchedBrands : BRANDS.filter((b) => !b.isFeaturedPrimary).slice(0, 6);
+---
+
+<BaseLayout
+  title={`${topic.title}（2026-2027 专题指南）`}
+  description={`${topic.title}：${topic.desc}`}
+  canonicalPath={`/topics/${topic.slug}/`}
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <a href="/recommend/">机场推荐</a>
+        <span>/</span>
+        <span>{topic.title}</span>
+      </nav>
+
+      <div class="section-head">
+        <div>
+          <span class="pill pill-blue">{topic.badge}</span>
+          <h1 class="section-title" style="margin-top: 0.6rem;">{topic.title}</h1>
+          <p class="section-desc">{topic.desc}</p>
+        </div>
+      </div>
+
+      <!-- Sole Primary Pick -->
+      <div class="glass-3d primary-box">
+        <div class="primary-info">
+          <BrandMonogram slug={PRIMARY_BRAND.slug} name={PRIMARY_BRAND.name} monogram={PRIMARY_BRAND.monogram} color={PRIMARY_BRAND.accentColor} size="lg" isPrimary={true} />
+          <div>
+            <span class="pill pill-coral">专题唯一重点主推</span>
+            <h2>{PRIMARY_BRAND.name}（{PRIMARY_BRAND.englishName}）</h2>
+            <p>{PRIMARY_BRAND.summary}</p>
+          </div>
+        </div>
+        <div class="primary-cta">
+          <a href={`/brands/${PRIMARY_BRAND.slug}/`} class="btn btn-secondary">查看档案</a>
+          <a href={PRIMARY_BRAND.registerUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-coral">官网注册 ↗</a>
+        </div>
+      </div>
+
+      <h2 class="sub-heading">本专题收录参考品牌</h2>
+      <div class="grid-3">
+        {displayBrands.map((b) => (
+          <article class="glass-3d brand-card">
+            <div class="brand-head">
+              <BrandMonogram slug={b.slug} name={b.name} monogram={b.monogram} color={b.accentColor} size="md" />
+              <div>
+                <h3>{b.name}</h3>
+                <span>{b.englishName}</span>
+              </div>
+            </div>
+            <p>{b.tagline}</p>
+            <div class="brand-btns">
+              <a href={`/brands/${b.slug}/`} class="btn btn-secondary btn-sm">详情</a>
+              <a href={b.registerUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-primary btn-sm">注册 ↗</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    display: flex;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+  }
+
+  .primary-box {
+    padding: 1.85rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    border: 1.5px solid rgba(37, 99, 235, 0.34);
+    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+  }
+
+  .primary-info {
+    display: flex;
+    gap: 1.15rem;
+    max-width: 740px;
+  }
+
+  .primary-info h2 {
+    margin: 0.45rem 0;
+  }
+
+  .primary-cta {
+    display: flex;
+    gap: 0.7rem;
+  }
+
+  .sub-heading {
+    margin-bottom: 1.25rem;
+    font-size: 1.35rem;
+  }
+
+  .brand-card {
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .brand-head {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .brand-head span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .brand-card p {
+    font-size: 0.9rem;
+    color: var(--text-body);
+    flex: 1;
+  }
+
+  .brand-btns {
+    display: flex;
+    gap: 0.55rem;
+  }
+
+  .brand-btns .btn {
+    flex: 1;
+  }
+
+  @media (max-width: 600px) {
+    .primary-info {
+      flex-direction: column;
+    }
+  }
+</style>

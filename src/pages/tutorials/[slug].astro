@@ -1,0 +1,212 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PRIMARY_BRAND } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const tutorials = await getCollection('tutorials');
+  return tutorials.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const allTutorials = await getCollection('tutorials');
+const related = allTutorials.filter((t) => t.id !== entry.id).slice(0, 4);
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE.domain}/` },
+    { '@type': 'ListItem', position: 2, name: 'Shadowrocket教程', item: `${SITE.domain}/tutorials/` },
+    { '@type': 'ListItem', position: 3, name: entry.data.title, item: `${SITE.domain}/tutorials/${entry.id}/` },
+  ],
+};
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.description,
+  dateModified: entry.data.updatedAt,
+  datePublished: entry.data.updatedAt,
+  inLanguage: 'zh-CN',
+  author: { '@type': 'Organization', name: SITE.name },
+  publisher: { '@type': 'Organization', name: SITE.name },
+  mainEntityOfPage: `${SITE.domain}/tutorials/${entry.id}/`,
+};
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  canonicalPath={`/tutorials/${entry.id}/`}
+  ogType="article"
+  jsonLd={[breadcrumbLd, articleLd]}
+>
+  <article class="section-block">
+    <div class="container tut-layout">
+      <div class="tut-main glass-3d">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a>
+          <span>/</span>
+          <a href="/tutorials/">Shadowrocket教程</a>
+          <span>/</span>
+          <span>{entry.data.primaryKeyword}</span>
+        </nav>
+
+        <header class="tut-header">
+          <div class="tut-tags">
+            <span class="pill pill-blue">{entry.data.difficulty}</span>
+            <span class="pill pill-coral">{entry.data.primaryKeyword}</span>
+            <span class="pill pill-mint">更新：{entry.data.updatedAt}</span>
+          </div>
+          <h1>{entry.data.title}</h1>
+          <p class="tut-lead">{entry.data.description}</p>
+        </header>
+
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+
+      <aside class="tut-sidebar">
+        <div class="glass-3d side-card">
+          <span class="pill pill-coral">唯一重点主推订阅</span>
+          <h3>{PRIMARY_BRAND.name}（{PRIMARY_BRAND.englishName}）</h3>
+          <p>支持 Shadowrocket 一键导入与标准 Subscribe 订阅更新，适合配合本教程快速上手。</p>
+          <div class="side-btns">
+            <a href={`/brands/${PRIMARY_BRAND.slug}/`} class="btn btn-secondary btn-sm">查看详情</a>
+            <a href={PRIMARY_BRAND.registerUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-coral btn-sm">立即注册 ↗</a>
+          </div>
+        </div>
+
+        <div class="glass-3d side-card">
+          <h3>更多小火箭教程</h3>
+          <ul>
+            {related.map((r) => (
+              <li><a href={`/tutorials/${r.id}/`}>{r.data.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .tut-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  .tut-main {
+    padding: 2.2rem;
+    min-width: 0;
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .tut-header {
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.65rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .tut-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .tut-header h1 {
+    font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .tut-lead {
+    font-size: 1rem;
+    color: var(--text-muted);
+  }
+
+  .tut-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    position: sticky;
+    top: 88px;
+  }
+
+  .side-card {
+    padding: 1.4rem;
+  }
+
+  .side-card h3 {
+    margin: 0.65rem 0 0.5rem;
+    font-size: 1.1rem;
+  }
+
+  .side-card p {
+    font-size: 0.88rem;
+    color: var(--text-body);
+    margin-bottom: 1rem;
+  }
+
+  .side-btns {
+    display: flex;
+    gap: 0.55rem;
+  }
+
+  .side-btns .btn {
+    flex: 1;
+  }
+
+  .side-card ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .side-card a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-ink);
+  }
+
+  .side-card a:hover {
+    color: var(--accent-blue);
+  }
+
+  @media (max-width: 960px) {
+    .tut-layout {
+      grid-template-columns: 1fr;
+    }
+    .tut-sidebar {
+      position: static;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .tut-main {
+      padding: 1.25rem;
+    }
+  }
+</style>

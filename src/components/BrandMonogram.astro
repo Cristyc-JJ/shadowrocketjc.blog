@@ -1,0 +1,90 @@
+---
+export interface Props {
+  slug?: string;
+  name?: string;
+  monogram: string;
+  color: string;
+  size?: 'sm' | 'md' | 'lg';
+  isPrimary?: boolean;
+}
+
+const { slug, name = '品牌', monogram, color, size = 'md', isPrimary = false } = Astro.props;
+const logoPath = slug ? `/images/brands/${slug}.webp` : null;
+const dim = size === 'lg' ? 52 : size === 'sm' ? 30 : 38;
+---
+
+<div
+  class:list={['brand-monogram', `size-${size}`, { primary: isPrimary, 'has-img': Boolean(logoPath) }]}
+  style={`--brand-accent: ${color};`}
+>
+  {logoPath ? (
+    <img
+      src={logoPath}
+      alt={`${name} 官方 Logo`}
+      width={dim}
+      height={dim}
+      loading="lazy"
+      decoding="async"
+      class="brand-logo-img"
+    />
+  ) : (
+    <span aria-hidden="true">{monogram}</span>
+  )}
+</div>
+
+<style>
+  .brand-monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%);
+    border: 1.5px solid color-mix(in srgb, var(--brand-accent) 28%, transparent);
+    box-shadow:
+      0 10px 22px -8px color-mix(in srgb, var(--brand-accent) 30%, transparent),
+      inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    color: var(--brand-accent);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .brand-monogram.has-img {
+    background: #ffffff;
+    padding: 5px;
+  }
+
+  .brand-monogram.primary.has-img {
+    background: #ffffff;
+    border: 2px solid var(--brand-accent);
+    box-shadow: 0 12px 26px -6px rgba(37, 99, 235, 0.36);
+  }
+
+  .brand-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+  }
+
+  .size-sm {
+    width: 40px;
+    height: 40px;
+    font-size: 0.85rem;
+    border-radius: 12px;
+  }
+
+  .size-md {
+    width: 48px;
+    height: 48px;
+    font-size: 1rem;
+  }
+
+  .size-lg {
+    width: 64px;
+    height: 64px;
+    font-size: 1.32rem;
+    border-radius: 20px;
+  }
+</style>

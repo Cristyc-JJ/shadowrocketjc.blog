@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { HOME_FAQS } from '../../data/site';
+
+const extraFaqs = [
+  {
+    q: '为什么同一家机场，朋友用着很快，我的 iPhone 上却很慢？',
+    a: '跨境网络受本地宽带运营商（电信/联通/移动）、所在城市出口路由以及手机所处网络环境（Wi-Fi vs 5G）影响很大。建议通过月付套餐在自己的常用网络下实地验证。',
+  },
+  {
+    q: 'Shadowrocket 的「配置模式」和「代理模式」日常该选哪一个？',
+    a: '日常务必选择「配置（Config）」模式，这样国内网站和 App 会直连本地网络，只有境外请求才走机场节点；「代理（Proxy）」为全局模式，仅建议临时排查问题时使用。',
+  },
+  {
+    q: '订阅链接里的“倍率 1.5x / 2x”是什么意思？',
+    a: '代表流量消耗乘数。如果你通过 2x 倍率节点观看了 1GB 视频，机场后台会按 1GB × 2 = 2GB 扣除你的套餐流量。',
+  },
+  {
+    q: '购买机场后发现节点全部显示超时，是不是机场跑路了？',
+    a: '不一定。最常见的原因是机场调整了端口或节点地址，而你的小火箭还没有刷新订阅，或者 iPhone 系统时间未开启自动校准。请先尝试更新一次订阅并核对账户到期状态。',
+  },
+  {
+    q: '苹果手机下载 Shadowrocket 可以使用别人的共享 Apple ID 吗？',
+    a: '强烈不建议在系统「设置」最顶部的 iCloud 登录来路不明的共享账号，这存在远程锁机风险。建议自行注册或使用安全的个人外区 Apple ID，且仅在 App Store 商店内切换下载。',
+  },
+];
+
+const allFaqs = [...HOME_FAQS, ...extraFaqs];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="FAQ 常见问题中心：小火箭机场选购与排障解答"
+  description="汇集 iPhone 与 Shadowrocket 用户最常问的 10 个核心问题：机场选购原则、订阅导入、倍率计算、节点超时与外区 Apple ID 安全提醒。"
+  canonicalPath="/faq/"
+  jsonLd={faqLd}
+>
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Help Center</span>
+          <h1 class="section-title">小火箭与机场常见问题（FAQ）</h1>
+          <p class="section-desc">
+            围绕选型决策、Shadowrocket 客户端配置与 iPhone 常见网络报错整理的高频问答。
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-stack">
+        {allFaqs.map((item, idx) => (
+          <details class="glass-3d faq-card" open={idx < 2}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .faq-card {
+    padding: 1.3rem 1.5rem;
+  }
+
+  .faq-card summary {
+    font-weight: 700;
+    font-size: 1.04rem;
+    color: var(--text-ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .faq-card summary::after {
+    content: '+';
+    font-size: 1.25rem;
+    color: var(--accent-blue);
+  }
+
+  .faq-card[open] summary::after {
+    content: '−';
+  }
+
+  .faq-card p {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--text-body);
+    line-height: 1.75;
+  }
+</style>

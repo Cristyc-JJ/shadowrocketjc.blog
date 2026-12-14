@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandMonogram from '../../components/BrandMonogram.astro';
+import { BRANDS, PRIMARY_BRAND } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const itemListLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026-2027 小火箭机场推荐清单',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.name,
+    url: `${SITE.domain}/brands/${b.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="2026-2027 机场推荐与小火箭选型清单"
+  description="面向 2026-2027 年的 iPhone 与 Shadowrocket 用户机场推荐总览：重点主推边缘节点，同步整理 12 家收录品牌档案与选购核对清单。"
+  canonicalPath="/recommend/"
+  jsonLd={itemListLd}
+>
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">2026-2027 Selection</span>
+          <h1 class="section-title">2026-2027 机场推荐与 Shadowrocket 选型指南</h1>
+          <p class="section-desc">
+            围绕 iPhone / iOS 日常使用场景整理机场选型标准。全站唯一重点主推品牌为「边缘节点」，其余 11 家品牌按同表收录供多方对比参考。
+          </p>
+        </div>
+      </div>
+
+      <!-- Sole Primary Recommendation -->
+      <div class="glass-3d primary-box">
+        <div class="primary-left">
+          <BrandMonogram slug={PRIMARY_BRAND.slug} name={PRIMARY_BRAND.name} monogram={PRIMARY_BRAND.monogram} color={PRIMARY_BRAND.accentColor} size="lg" isPrimary={true} />
+          <div>
+            <span class="pill pill-coral">唯一重点主推 · 2026-2027</span>
+            <h2>{PRIMARY_BRAND.name}（{PRIMARY_BRAND.englishName}）</h2>
+            <p>{PRIMARY_BRAND.summary}</p>
+            <div class="spec-pills">
+              <span class="pill pill-blue">Shadowrocket 一键导入</span>
+              <span class="pill pill-mint">iPhone / iPad 适配</span>
+              <span class="pill pill-neutral">数据核验：{PRIMARY_BRAND.verifiedAt}</span>
+            </div>
+          </div>
+        </div>
+        <div class="primary-right">
+          <a href={`/brands/${PRIMARY_BRAND.slug}/`} class="btn btn-secondary">查看评测档案</a>
+          <a href={PRIMARY_BRAND.registerUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-coral">
+            前往官网注册 ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="glass-3d table-card">
+        <h2>12 家收录品牌快速对比表</h2>
+        <p class="table-tip">注：除唯一重点主推「边缘节点」外，其余 11 家按收录顺序展示，不构成性能排名；未核实价格与配额均标注“待核实”。</p>
+        <div class="table-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>品牌</th>
+                <th>定位标注</th>
+                <th>Shadowrocket 适配</th>
+                <th>价格与流量</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BRANDS.map((b) => (
+                <tr>
+                  <td>
+                    <a href={`/brands/${b.slug}/`} class="brand-link">
+                      <strong>{b.name}</strong>
+                      <small>{b.englishName}</small>
+                    </a>
+                  </td>
+                  <td>
+                    {b.isFeaturedPrimary ? (
+                      <span class="pill pill-coral">唯一重点主推</span>
+                    ) : (
+                      <span class="pill pill-neutral">收录品牌 #{b.order}</span>
+                    )}
+                  </td>
+                  <td>{b.shadowrocketFit}</td>
+                  <td>{b.price}</td>
+                  <td>
+                    <div class="row-actions">
+                      <a href={`/brands/${b.slug}/`} class="btn btn-secondary btn-sm">档案</a>
+                      <a href={b.registerUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-primary btn-sm">注册 ↗</a>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .primary-box {
+    padding: 2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    border: 1.5px solid rgba(37, 99, 235, 0.34);
+    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+  }
+
+  .primary-left {
+    display: flex;
+    gap: 1.25rem;
+    max-width: 760px;
+  }
+
+  .primary-left h2 {
+    margin: 0.5rem 0 0.45rem;
+  }
+
+  .spec-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.85rem;
+  }
+
+  .primary-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .table-card {
+    padding: 1.75rem;
+  }
+
+  .table-tip {
+    margin: 0.4rem 0 1.2rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 0.85rem 0.9rem;
+    border-bottom: 1px solid var(--border-subtle);
+    text-align: left;
+  }
+
+  .compare-table th {
+    background: var(--bg-soft);
+    color: var(--text-ink);
+    font-weight: 700;
+  }
+
+  .brand-link {
+    display: flex;
+    flex-direction: column;
+    color: var(--text-ink);
+  }
+
+  .brand-link small {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+  }
+
+  .row-actions {
+    display: flex;
+    gap: 0.45rem;
+  }
+
+  @media (max-width: 640px) {
+    .primary-left {
+      flex-direction: column;
+    }
+    .primary-box,
+    .table-card {
+      padding: 1.25rem;
+    }
+  }
+</style>

@@ -1,0 +1,818 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandMonogram from '../components/BrandMonogram.astro';
+import { BRANDS, PRIMARY_BRAND } from '../data/brands';
+import { HOME_FAQS, SITE, TOPIC_CARDS } from '../data/site';
+
+const allArticles = await getCollection('articles');
+const featuredArticles = allArticles.filter((a) => a.data.featured).slice(0, 6);
+
+const allTutorials = await getCollection('tutorials');
+const featuredTutorials = allTutorials.slice(0, 4);
+
+const homeFaqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: HOME_FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title="2026—2027机场推荐：小火箭机场订阅与 iPhone 使用指南 | 小火箭机场推荐"
+  description={SITE.description}
+  canonicalPath="/"
+  jsonLd={homeFaqLd}
+>
+  <!-- 01 | LIGHT ORBIT Hero 首屏 -->
+  <section class="orbit-hero">
+    <div class="orbit-backdrop" aria-hidden="true"></div>
+    <div class="container orbit-hero-grid">
+      <div class="orbit-hero-copy">
+        <div class="orbit-brand-tag">
+          <img src={SITE.logo} alt="小火箭机场推荐" width="26" height="26" class="orbit-mini-logo" />
+          <span>SHADOWROCKETJC.BLOG</span>
+        </div>
+
+        <p class="orbit-kicker">LIGHT ORBIT · iOS & SHADOWROCKET</p>
+
+        <h1 class="orbit-h1">2026—2027机场推荐：小火箭机场订阅与 iPhone 使用指南</h1>
+
+        <p class="orbit-subtitle">
+          围绕 Shadowrocket 小火箭客户端，整理机场品牌、订阅选择、线路知识、iOS 配置教程与常见连接问题，帮助用户找到适合自己的机场服务。
+        </p>
+
+        <div class="orbit-ctas">
+          <a href="/recommend/" class="btn btn-primary">查看机场推荐</a>
+          <a href="/tutorials/" class="btn btn-secondary">小火箭配置教程</a>
+        </div>
+      </div>
+
+      <div class="orbit-hero-stage">
+        <div class="orbit-halo" aria-hidden="true"></div>
+        <img
+          src="/images/hero-light-orbit.svg"
+          alt="Light Orbit 3D 小火箭与星际轨道主视觉"
+          width="920"
+          height="760"
+          class="orbit-rocket-img"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 独立快速检索区（位于首屏下方） -->
+  <section class="quick-search-band" aria-label="全站快速检索">
+    <div class="container">
+      <div class="glass-3d quick-search-bar">
+        <div class="qs-label">
+          <strong>快速检索</strong>
+          <span>查找品牌档案、Shadowrocket 导入教程与排障指南</span>
+        </div>
+        <form action="/search/" method="get" class="qs-form" role="search">
+          <input
+            type="search"
+            name="q"
+            placeholder="输入关键词：边缘节点、导入订阅、DNS 异常、节点超时..."
+            aria-label="搜索全站内容"
+            class="qs-input"
+          />
+          <button type="submit" class="btn btn-primary btn-sm qs-btn">全站搜索</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 | 边缘节点重点推荐模块 (唯一重点主推) -->
+  <section class="section-block" id="featured-primary">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Primary Spotlight · 唯一重点商业推荐</span>
+          <h2 class="section-title">边缘节点（EdgeNova）重点推荐</h2>
+          <p class="section-desc">
+            本站唯一重点推荐品牌。其余 11 家收录品牌均以独立档案形式客观展示，不伪造同等级推荐排名。
+          </p>
+        </div>
+      </div>
+
+      <div class="glass-3d primary-showcase">
+        <div class="showcase-header">
+          <div class="showcase-brand">
+            <BrandMonogram
+              slug={PRIMARY_BRAND.slug}
+              name={PRIMARY_BRAND.name}
+              monogram={PRIMARY_BRAND.monogram}
+              color={PRIMARY_BRAND.accentColor}
+              size="lg"
+              isPrimary={true}
+            />
+            <div>
+              <div class="showcase-badges">
+                <span class="pill pill-coral">全站唯一重点推荐</span>
+                <span class="pill pill-blue">核验：{PRIMARY_BRAND.verifiedAt}</span>
+              </div>
+              <h3>{PRIMARY_BRAND.name}（{PRIMARY_BRAND.englishName}）</h3>
+              <p>{PRIMARY_BRAND.summary}</p>
+            </div>
+          </div>
+          <div class="showcase-actions">
+            <a href={`/brands/${PRIMARY_BRAND.slug}/`} class="btn btn-secondary">查看完整档案</a>
+            <a
+              href={PRIMARY_BRAND.registerUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              class="btn btn-coral"
+            >
+              前往注册入口 ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="showcase-specs">
+          <div class="spec-item">
+            <small>套餐与定价</small>
+            <strong>{PRIMARY_BRAND.price}</strong>
+          </div>
+          <div class="spec-item">
+            <small>线路信息</small>
+            <strong>{PRIMARY_BRAND.routeType}</strong>
+          </div>
+          <div class="spec-item">
+            <small>支持客户端</small>
+            <strong>{PRIMARY_BRAND.clients}</strong>
+          </div>
+          <div class="spec-item">
+            <small>适用场景</small>
+            <strong>{PRIMARY_BRAND.useCases.join(' / ')}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 | 适合小火箭的机场专题 -->
+  <section class="section-block soft-band" id="topics">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Shadowrocket Topics</span>
+          <h2 class="section-title">适合小火箭的机场专题</h2>
+          <p class="section-desc">
+            按 iPhone 使用习惯、订阅方式与预算周期拆分的 6 个核心专题入口，快速匹配你的选型方向。
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        {TOPIC_CARDS.map((topic) => (
+          <a href={topic.href} class="glass-3d topic-card">
+            <span class:list={['pill', `pill-${topic.accent}`]}>{topic.badge}</span>
+            <h3>{topic.title}</h3>
+            <p>{topic.desc}</p>
+            <span class="card-more">进入专题 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 | 12家机场品牌库 -->
+  <section class="section-block" id="brands">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">12 Brand Profiles</span>
+          <h2 class="section-title">12 家机场品牌档案库</h2>
+          <p class="section-desc">
+            沿用确认收录顺序展示 12 家品牌档案。无公开证据的字段统一标注“待核实”，不编造测速、节点数或排名。
+          </p>
+        </div>
+        <a href="/brands/" class="btn btn-secondary btn-sm">查看全部品牌筛选 →</a>
+      </div>
+
+      <div class="grid-3">
+        {BRANDS.map((b) => (
+          <article class:list={['glass-3d brand-mini-card', { 'is-sole-primary': b.isFeaturedPrimary }]}>
+            <div class="brand-mini-top">
+              <BrandMonogram
+                slug={b.slug}
+                name={b.name}
+                monogram={b.monogram}
+                color={b.accentColor}
+                size="md"
+                isPrimary={b.isFeaturedPrimary}
+              />
+              <div>
+                <div class="brand-mini-name-row">
+                  <h3>{b.name}</h3>
+                  {b.isFeaturedPrimary && <span class="pill pill-coral">主推</span>}
+                </div>
+                <span class="brand-mini-en">{b.englishName}</span>
+              </div>
+            </div>
+
+            <p class="brand-mini-tagline">{b.tagline}</p>
+
+            <div class="brand-mini-tags">
+              <span class="pill pill-blue">{b.isFeaturedPrimary ? '唯一重点推荐' : `收录档案 #${b.order}`}</span>
+              <span class="pill pill-neutral">核验：{b.verifiedAt}</span>
+            </div>
+
+            <div class="brand-mini-actions">
+              <a href={`/brands/${b.slug}/`} class="btn btn-secondary btn-sm">品牌档案</a>
+              <a
+                href={b.registerUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class:list={['btn btn-sm', b.isFeaturedPrimary ? 'btn-coral' : 'btn-primary']}
+              >
+                注册入口 ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 | 套餐与线路比较 -->
+  <section class="section-block soft-band" id="plans-compare">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Plans & Routes</span>
+          <h2 class="section-title">套餐周期与线路架构指南</h2>
+          <p class="section-desc">
+            搞懂月付、年付、IPLC/IEPL 专线与 BGP 中转的真实差异，避免盲目购买长周期或高倍率套餐。
+          </p>
+        </div>
+        <a href="/plans/" class="btn btn-secondary btn-sm">进入完整对比表 →</a>
+      </div>
+
+      <div class="grid-4">
+        <a href="/articles/monthly-airport-recommend/" class="glass-3d compare-card">
+          <span class="pill pill-blue">低风险试错</span>
+          <h3>月付机场</h3>
+          <p>适合新手首次试错，验证本地宽带与 5G 蜂窝网络真实表现。</p>
+        </a>
+        <a href="/articles/annual-airport-recommend/" class="glass-3d compare-card">
+          <span class="pill pill-violet">长期折算</span>
+          <h3>年付机场</h3>
+          <p>折算单月均价更低，建议月付稳定体验后再考虑。</p>
+        </a>
+        <a href="/articles/iplc-vs-iepl/" class="glass-3d compare-card">
+          <span class="pill pill-coral">低延迟架构</span>
+          <h3>IPLC / IEPL</h3>
+          <p>绕开公网国际出口拥堵，晚高峰连接连续性通常更好。</p>
+        </a>
+        <a href="/articles/bgp-network-guide/" class="glass-3d compare-card">
+          <span class="pill pill-mint">多线接入</span>
+          <h3>BGP 中转线路</h3>
+          <p>通过国内多线入口优化三网路由，降低跨网丢包。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 | Shadowrocket 教程专区 -->
+  <section class="section-block" id="tutorials">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Shadowrocket Academy</span>
+          <h2 class="section-title">Shadowrocket 教程专区</h2>
+          <p class="section-desc">
+            本项目差异化核心板块：手把手解决小火箭订阅导入、节点选择、超时报错与 iPhone 日常设置。
+          </p>
+        </div>
+        <a href="/tutorials/" class="btn btn-secondary btn-sm">全部小火箭教程 →</a>
+      </div>
+
+      <div class="grid-2">
+        {featuredTutorials.map((tut) => (
+          <a href={`/tutorials/${tut.id}/`} class="glass-3d tut-card">
+            <div class="tut-meta">
+              <span class="pill pill-blue">{tut.data.difficulty}</span>
+              <span class="tut-time">阅读约 {tut.data.readingTime}</span>
+            </div>
+            <h3>{tut.data.title}</h3>
+            <p>{tut.data.description}</p>
+            <span class="card-more">查看图文教程 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 | 深度文章 -->
+  <section class="section-block soft-band" id="articles">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Deep Guides</span>
+          <h2 class="section-title">深度文章与排障知识库</h2>
+          <p class="section-desc">
+            围绕 2026—2027 机场选购、iPhone 使用场景与跨境网络排障整理的原创深度文章。
+          </p>
+        </div>
+        <a href="/articles/" class="btn btn-secondary btn-sm">浏览全部文章 →</a>
+      </div>
+
+      <div class="grid-3">
+        {featuredArticles.map((art) => (
+          <a href={`/articles/${art.id}/`} class="glass-3d article-card">
+            <span class="pill pill-violet">{art.data.primaryKeyword}</span>
+            <h3>{art.data.title}</h3>
+            <p>{art.data.description}</p>
+            <div class="art-foot">
+              <span>更新：{art.data.updatedAt}</span>
+              <span>{art.data.readingTime}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 | FAQ -->
+  <section class="section-block" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">FAQ</span>
+          <h2 class="section-title">小火箭与机场常见问题</h2>
+          <p class="section-desc">
+            精选 iPhone 与 Shadowrocket 用户最常搜索的 5 个核心问题，完整解答请进入 FAQ 中心。
+          </p>
+        </div>
+        <a href="/faq/" class="btn btn-secondary btn-sm">查看完整 FAQ →</a>
+      </div>
+
+      <div class="faq-list">
+        {HOME_FAQS.map((item, idx) => (
+          <details class="glass-3d faq-item" open={idx === 0}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* LIGHT ORBIT Hero */
+  .orbit-hero {
+    position: relative;
+    padding: 3.75rem 0 3.25rem;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 68% 72% at 76% 42%, rgba(196, 181, 253, 0.28), transparent 64%),
+      radial-gradient(ellipse 58% 60% at 18% 22%, rgba(147, 197, 253, 0.25), transparent 62%),
+      linear-gradient(155deg, #fbfdff 0%, #eef4ff 52%, #f3efff 100%);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  }
+
+  .orbit-backdrop {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(rgba(37, 99, 235, 0.12) 1px, transparent 1px),
+      radial-gradient(rgba(124, 58, 237, 0.1) 1px, transparent 1px);
+    background-size: 46px 46px;
+    background-position: 0 0, 23px 23px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 90%);
+    pointer-events: none;
+  }
+
+  .orbit-hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  .orbit-hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .orbit-brand-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.38rem 0.85rem 0.38rem 0.45rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(37, 99, 235, 0.18);
+    box-shadow: 0 6px 18px -6px rgba(37, 99, 235, 0.16);
+    margin-bottom: 1.15rem;
+  }
+
+  .orbit-mini-logo {
+    border-radius: 8px;
+  }
+
+  .orbit-brand-tag span {
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent-blue);
+  }
+
+  .orbit-kicker {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--accent-violet);
+    margin-bottom: 0.65rem;
+  }
+
+  .orbit-h1 {
+    font-size: clamp(2rem, 3.8vw, 3.15rem);
+    font-weight: 850;
+    line-height: 1.16;
+    color: var(--text-ink);
+    margin-bottom: 1.15rem;
+    max-width: 19ch;
+  }
+
+  .orbit-subtitle {
+    font-size: 1.06rem;
+    color: var(--text-body);
+    line-height: 1.75;
+    max-width: 52ch;
+    margin-bottom: 1.8rem;
+  }
+
+  .orbit-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  .orbit-hero-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+  }
+
+  .orbit-halo {
+    position: absolute;
+    width: 82%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.28) 0%, rgba(167, 139, 250, 0.14) 52%, transparent 74%);
+    filter: blur(22px);
+    pointer-events: none;
+  }
+
+  .orbit-rocket-img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    filter: drop-shadow(0 24px 48px rgba(37, 99, 235, 0.16));
+    animation: orbitFloat 7s ease-in-out infinite;
+  }
+
+  @keyframes orbitFloat {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Quick Search Band (below Hero) */
+  .quick-search-band {
+    padding: 1.75rem 0 0.5rem;
+  }
+
+  .quick-search-bar {
+    padding: 1.15rem 1.45rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  .qs-label strong {
+    display: block;
+    font-size: 0.98rem;
+    color: var(--text-ink);
+  }
+
+  .qs-label span {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .qs-form {
+    display: flex;
+    gap: 0.55rem;
+    flex: 1;
+    min-width: 260px;
+    max-width: 560px;
+  }
+
+  .qs-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.62rem 0.9rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-blue);
+    background: var(--bg-base);
+    font-size: 0.92rem;
+    color: var(--text-ink);
+    outline: none;
+  }
+
+  .qs-btn {
+    flex-shrink: 0;
+    min-height: 44px;
+  }
+
+  /* Soft Band */
+  .soft-band {
+    background: linear-gradient(180deg, rgba(238, 244, 255, 0.58) 0%, rgba(243, 239, 255, 0.35) 100%);
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  }
+
+  /* Primary Showcase */
+  .primary-showcase {
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 244, 255, 0.92) 100%);
+    border: 1.5px solid rgba(37, 99, 235, 0.32);
+    box-shadow: var(--shadow-3d-md);
+  }
+
+  .showcase-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .showcase-brand {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.15rem;
+    max-width: 740px;
+  }
+
+  .showcase-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .showcase-brand h3 {
+    font-size: 1.45rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .showcase-brand p {
+    font-size: 0.95rem;
+    color: var(--text-body);
+  }
+
+  .showcase-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .showcase-specs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    padding-top: 1.35rem;
+  }
+
+  .spec-item small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .spec-item strong {
+    font-size: 0.9rem;
+    color: var(--text-ink);
+    font-weight: 600;
+  }
+
+  /* Topic Cards */
+  .topic-card,
+  .compare-card,
+  .tut-card,
+  .article-card {
+    padding: 1.45rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+    color: inherit;
+  }
+
+  .topic-card h3,
+  .compare-card h3,
+  .tut-card h3,
+  .article-card h3 {
+    font-size: 1.15rem;
+  }
+
+  .topic-card p,
+  .compare-card p,
+  .tut-card p,
+  .article-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  .card-more {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+  }
+
+  /* Brand Mini Cards */
+  .brand-mini-card {
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .brand-mini-card.is-sole-primary {
+    border: 1.5px solid rgba(37, 99, 235, 0.36);
+    background: linear-gradient(155deg, #ffffff 0%, #eff6ff 100%);
+  }
+
+  .brand-mini-top {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .brand-mini-name-row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .brand-mini-name-row h3 {
+    font-size: 1.12rem;
+  }
+
+  .brand-mini-en {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .brand-mini-tagline {
+    font-size: 0.88rem;
+    color: var(--text-body);
+    flex: 1;
+  }
+
+  .brand-mini-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .brand-mini-actions {
+    display: flex;
+    gap: 0.55rem;
+    padding-top: 0.25rem;
+  }
+
+  .brand-mini-actions .btn {
+    flex: 1;
+  }
+
+  /* Tutorials & Articles */
+  .tut-meta,
+  .art-foot {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* FAQ */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .faq-item {
+    padding: 1.2rem 1.45rem;
+  }
+
+  .faq-item summary {
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--text-ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .faq-item summary::after {
+    content: '+';
+    font-size: 1.25rem;
+    color: var(--accent-blue);
+    flex-shrink: 0;
+  }
+
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+
+  .faq-item p {
+    margin-top: 0.75rem;
+    font-size: 0.94rem;
+    color: var(--text-body);
+    line-height: 1.72;
+  }
+
+  @media (max-width: 980px) {
+    .orbit-hero {
+      padding: 2.25rem 0 2.5rem;
+    }
+    .orbit-hero-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .orbit-hero-stage {
+      order: -1;
+    }
+    .orbit-rocket-img {
+      max-width: 340px;
+    }
+    .showcase-specs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .orbit-hero {
+      padding: 1.5rem 0 2rem;
+    }
+    .orbit-rocket-img {
+      max-width: 260px;
+    }
+    .orbit-h1 {
+      font-size: 1.72rem;
+    }
+    .orbit-ctas {
+      width: 100%;
+    }
+    .orbit-ctas .btn {
+      flex: 1;
+      min-width: 140px;
+    }
+    .qs-form {
+      width: 100%;
+      flex-direction: column;
+    }
+    .showcase-brand {
+      flex-direction: column;
+    }
+    .showcase-specs {
+      grid-template-columns: 1fr;
+    }
+    .primary-showcase {
+      padding: 1.35rem;
+    }
+  }
+</style>

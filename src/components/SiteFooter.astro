@@ -1,0 +1,174 @@
+---
+import { FOOTER_LINKS, SITE } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Column 1: 品牌介绍 -->
+      <div class="footer-col">
+        <a href="/" class="footer-brand">
+          <img src={SITE.logo} alt="小火箭机场推荐 Logo" width="36" height="36" />
+          <span>{SITE.name}</span>
+        </a>
+        <p class="footer-intro">
+          面向 iPhone、iPad 与 Shadowrocket（小火箭）用户的机场推荐与订阅配置指南博客。收录 12 家机场品牌公开资料，唯一重点主推边缘节点，坚持不编造测速与虚假评分。
+        </p>
+        <p class="footer-meta">最近核验：{SITE.updatedAt} · {SITE.domain}</p>
+      </div>
+
+      <!-- Column 2: 机场推荐 -->
+      <div class="footer-col">
+        <h3 class="footer-heading">机场推荐</h3>
+        <ul class="footer-list">
+          {FOOTER_LINKS.recommend.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Column 3: 小火箭与教程 -->
+      <div class="footer-col">
+        <h3 class="footer-heading">小火箭与教程</h3>
+        <ul class="footer-list">
+          {FOOTER_LINKS.tutorials.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Column 4: 法律与说明 -->
+      <div class="footer-col">
+        <h3 class="footer-heading">法律与说明</h3>
+        <ul class="footer-list">
+          {FOOTER_LINKS.legal.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-legal-links">
+        <a href="/about/">关于我们</a>
+        <a href="/privacy/">隐私政策</a>
+        <a href="/terms/">服务条款</a>
+        <a href="/disclaimer/">免责声明</a>
+        <a href="/corrections/">纠错说明</a>
+        <a href="/changelog/">更新记录</a>
+        <a href="/sitemap-index.xml">XML Sitemap</a>
+        <a href="/rss.xml">RSS</a>
+      </div>
+      <p class="footer-copy">
+        © 2026-2027 {SITE.name}（shadowrocketjc.blog）. 本站部分品牌入口包含推广链接，仅作信息整理与教程参考，请遵守当地法律法规并优先短周期验证。
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 4rem;
+    background: linear-gradient(180deg, #f3f7ff 0%, #eaf0fb 100%);
+    border-top: 1px solid var(--border-subtle);
+    padding: 3.5rem 0 2rem;
+    color: var(--text-body);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 2.2rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-ink);
+    margin-bottom: 0.85rem;
+  }
+
+  .footer-intro {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-meta {
+    font-size: 0.82rem;
+    color: var(--accent-blue);
+    font-weight: 600;
+  }
+
+  .footer-heading {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-ink);
+    margin-bottom: 0.9rem;
+  }
+
+  .footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.52rem;
+  }
+
+  .footer-list a {
+    font-size: 0.9rem;
+    color: var(--text-body);
+  }
+
+  .footer-list a:hover {
+    color: var(--accent-blue);
+  }
+
+  .footer-bottom {
+    padding-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .footer-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.2rem;
+    font-size: 0.85rem;
+  }
+
+  .footer-legal-links a {
+    color: var(--text-muted);
+  }
+
+  .footer-legal-links a:hover {
+    color: var(--accent-blue);
+  }
+
+  .footer-copy {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 960px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+    }
+  }
+</style>
