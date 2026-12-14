@@ -30,6 +30,7 @@ console.log(`Found ${htmlFiles.length} HTML pages in dist/.`);
 const requiredFiles = [
   'robots.txt',
   'rss.xml',
+  'sitemap.xml',
   'sitemap-index.xml',
   'sitemap-0.xml',
   'favicon.svg',
