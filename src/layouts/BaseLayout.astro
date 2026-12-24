@@ -105,5 +105,23 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
       <slot />
     </main>
     <SiteFooter />
+    <script is:inline>
+      (() => {
+        const edgeNovaUrls = [
+          'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+          'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9',
+          'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+        ];
+        const randomizeEdgeNovaLink = (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          const link = target.closest('a[href*="edgenovaaff.cc"]');
+          if (!link) return;
+          link.href = edgeNovaUrls[Math.floor(Math.random() * edgeNovaUrls.length)];
+        };
+        document.addEventListener('click', randomizeEdgeNovaLink);
+        document.addEventListener('auxclick', randomizeEdgeNovaLink);
+      })();
+    </script>
   </body>
 </html>

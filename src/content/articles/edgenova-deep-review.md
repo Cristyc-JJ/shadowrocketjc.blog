@@ -23,7 +23,7 @@ featured: true
 | 核验维度 | 当前状态 | 核实详情说明 |
 | --- | --- | --- |
 | **品牌名称与定位** | 已核实 | 边缘节点（EdgeNova），本站唯一重点商业推荐品牌（面向 iPhone / Shadowrocket 主力使用参考） |
-| **推广注册入口** | 已核实 | 提供在线推广注册与用户面板入口（<a href="https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9" target="_blank" rel="nofollow sponsored noopener">前往边缘节点注册入口 ↗</a>） |
+| **推广注册入口** | 已核实 | 提供在线推广注册与用户面板入口（<a href="https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9" target="_blank" rel="nofollow sponsored noopener">前往边缘节点注册入口 ↗</a>） |
 | **Shadowrocket 适配** | 已核实 | 支持 Shadowrocket 一键导入与标准 `Subscribe` 通用订阅地址更新 |
 | **多客户端兼容性** | 已核实 | 兼容 Shadowrocket（小火箭）、Clash 系列、Stash、Quantumult X、sing-box |
 | **节点覆盖方向** | 已核实（常规） | 覆盖常见亚太与欧美主流地区方向（具体实时在线节点以订阅下发列表为准） |
@@ -43,7 +43,7 @@ featured: true
 准备体验边缘节点时，建议先完成账号注册并进入用户面板做一次“静态摸底”，暂不急着下单付款。
 
 ### 1. 注册账号的安全习惯
-通过本站收录的推广注册入口（<a href="https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9" target="_blank" rel="nofollow sponsored noopener">边缘节点注册页 ↗</a>）访问面板时，请注意以下细节：
+通过本站收录的推广注册入口（<a href="https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9" target="_blank" rel="nofollow sponsored noopener">边缘节点注册页 ↗</a>）访问面板时，请注意以下细节：
 - **使用独立的备用邮箱注册**：建议专门准备一个用于注册海外网络服务的邮箱（如独立的 Gmail、Outlook 或隐私邮箱），不要使用绑定了国内银行卡、支付宝或重要社交账号的主邮箱。
 - **设置高强度独立密码**：切勿将日常常用密码复用到任何机场面板上。
 - **保存面板网址或发布页**：登录成功后，建议将当前可用面板地址收藏至 Safari 书签，并留意面板首页是否提供“备用域名 / 永久发布页”。
@@ -210,7 +210,7 @@ featured: true
 ## 十、常见问题（FAQ）
 
 ### 1. 边缘节点（EdgeNova）的官方注册入口在哪里？
-你可以通过本站核验收录的推广注册入口直接访问：<a href="https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9" target="_blank" rel="nofollow sponsored noopener">前往边缘节点注册面板 ↗</a>，也可以先访问本站品牌档案页 [边缘节点资料页](/brands/bianyuanjiedian/) 查看最新核验状态。
+你可以通过本站核验收录的推广注册入口直接访问：<a href="https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9" target="_blank" rel="nofollow sponsored noopener">前往边缘节点注册面板 ↗</a>，也可以先访问本站品牌档案页 [边缘节点资料页](/brands/bianyuanjiedian/) 查看最新核验状态。
 
 ### 2. 为什么这篇评测里没有写出边缘节点的具体月付价格和测速表？
 因为机场行业的套餐定价、促销活动与实时带宽表现会随时间动态变化，且不同地区、不同宽带运营商（电信/联通/移动）在晚高峰的测速结果差异极大。本站坚持**“不编造未核实数据、不拿过时截图误导读者”**的原则，所有动态价格与配额均标注为待核实，建议你通过月付短周期套餐在自己的真实网络环境下亲自验证。

@@ -152,7 +152,7 @@ export const BRANDS: BrandRecord[] = [
         a: '本站坚持不编造未公开核实的价格、测速成绩或运营年限，所有动态变动参数均建议以注册面板实时展示为准。',
       },
     ],
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrl: 'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
     dataSource: '推广注册入口公开信息及本站核验整理',
     verifiedAt: '2026-12-14',
     categoryTags: ['shadowrocket', 'iphone', 'stable', 'dedicated', 'monthly'],
