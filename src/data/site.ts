@@ -10,7 +10,7 @@ export const SITE = {
   ogImage: '/images/og-cover.png',
   updatedAt: '2026-12-14',
   email: 'contact@shadowrocketjc.blog',
-  indexNowKey: 'shadowrocketjc-2026-indexnow-key',
+  indexNowKey: '7d473ddc95464c2786871b53f96a41b3',
 } as const;
 
 export const NAV_ITEMS = [

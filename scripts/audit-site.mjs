@@ -53,7 +53,7 @@ const requiredFiles = [
   'images/brands/liulianyun.webp',
   'images/brands/shenxingjiasu.webp',
   'pagefind/pagefind-ui.js',
-  'shadowrocketjc-2026-indexnow-key.txt',
+  '7d473ddc95464c2786871b53f96a41b3.txt',
 ];
 
 for (const rf of requiredFiles) {
