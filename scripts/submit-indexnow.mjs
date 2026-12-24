@@ -5,7 +5,7 @@ const HOST = 'shadowrocketjc.blog';
 const KEY = '7d473ddc95464c2786871b53f96a41b3';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 const SITEMAP_PATH = path.resolve('dist', 'sitemap-0.xml');
-const ENDPOINT = 'https://api.indexnow.org/indexnow';
+const ENDPOINT = 'https://www.bing.com/indexnow';
 
 if (!fs.existsSync(SITEMAP_PATH)) {
   console.error(`ERROR: ${SITEMAP_PATH} not found. Run "npm run build" first.`);
